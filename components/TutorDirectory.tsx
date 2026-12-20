@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { BOROUGHS, GRADE_BANDS, SUBJECTS, formatsFor, isOnline, type Provider } from "@/lib/programs";
+import { Select, opts } from "./Select";
 
 export function TutorDirectory({ providers, applyOpen, online = false }: { providers: Provider[]; applyOpen: boolean; online?: boolean }) {
   const [borough, setBorough] = useState("");
@@ -25,35 +26,23 @@ export function TutorDirectory({ providers, applyOpen, online = false }: { provi
   return (
     <div>
       <div className="filters" role="search" aria-label="Filter tutors">
-        <label className="field">
-          <span className="small muted">Borough</span>
-          <select value={borough} onChange={(e) => setBorough(e.target.value)}>
-            <option value="">All boroughs</option>
-            {BOROUGHS.map((b) => <option key={b}>{b}</option>)}
-          </select>
-        </label>
-        <label className="field">
-          <span className="small muted">Subject</span>
-          <select value={subject} onChange={(e) => setSubject(e.target.value)}>
-            <option value="">All subjects</option>
-            {SUBJECTS.map((s) => <option key={s}>{s}</option>)}
-          </select>
-        </label>
-        <label className="field">
-          <span className="small muted">Grades</span>
-          <select value={grade} onChange={(e) => setGrade(e.target.value)}>
-            <option value="">All grades</option>
-            {GRADE_BANDS.map((g) => <option key={g}>{g}</option>)}
-          </select>
-        </label>
+        <div className="field">
+          <label htmlFor="flt-borough" className="small muted">Borough</label>
+          <Select id="flt-borough" value={borough} onChange={setBorough} options={[{ value: "", label: "All boroughs" }, ...opts(BOROUGHS)]} />
+        </div>
+        <div className="field">
+          <label htmlFor="flt-subject" className="small muted">Subject</label>
+          <Select id="flt-subject" value={subject} onChange={setSubject} options={[{ value: "", label: "All subjects" }, ...opts(SUBJECTS)]} />
+        </div>
+        <div className="field">
+          <label htmlFor="flt-grade" className="small muted">Grades</label>
+          <Select id="flt-grade" value={grade} onChange={setGrade} options={[{ value: "", label: "All grades" }, ...opts(GRADE_BANDS)]} />
+        </div>
         {online && (
-          <label className="field">
-            <span className="small muted">Format</span>
-            <select value={format} onChange={(e) => setFormat(e.target.value)}>
-              <option value="">In person or online</option>
-              {formatsFor(true).map((f) => <option key={f}>{f}</option>)}
-            </select>
-          </label>
+          <div className="field">
+            <label htmlFor="flt-format" className="small muted">Format</label>
+            <Select id="flt-format" value={format} onChange={setFormat} options={[{ value: "", label: "In person or online" }, ...opts(formatsFor(true))]} />
+          </div>
         )}
       </div>
 

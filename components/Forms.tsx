@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { BOROUGHS, GRADE_BANDS, RATE_CAPS, SUBJECTS, formatsFor } from "@/lib/programs";
+import { Select, opts } from "./Select";
 
 async function post(url: string, body: unknown): Promise<{ ok: boolean; data: any }> {
   const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
@@ -169,28 +170,20 @@ export function FamilyForm() {
         <div className="field"><label htmlFor="ph">Phone (optional)</label><input id="ph" value={f.phone} onChange={set("phone")} /></div>
         <div className="field">
           <label htmlFor="co">Borough</label>
-          <select id="co" required value={f.county} onChange={set("county")}>
-            <option value="">Choose…</option>
-            {BOROUGHS.map((b) => <option key={b}>{b}</option>)}
-            <option>Outside New York City</option>
-          </select>
+          <Select id="co" required value={f.county} onChange={(v) => setF({ ...f, county: v })} options={opts([...BOROUGHS, "Outside New York City"])} />
         </div>
       </div>
       <div className="row-2">
         <div className="field">
           <label htmlFor="ch">Number of children</label>
-          <select id="ch" value={f.children} onChange={set("children")}>
-            {Array.from({ length: 8 }, (_, i) => <option key={i + 1}>{i + 1}</option>)}
-          </select>
+          <Select id="ch" value={f.children} onChange={(v) => setF({ ...f, children: v })} options={opts(Array.from({ length: 8 }, (_, i) => i + 1))} />
         </div>
         <div className="field"><label htmlFor="gr">Grades (fall 2027)</label><input id="gr" placeholder="e.g. 3rd and 7th" value={f.grades} onChange={set("grades")} /></div>
       </div>
       <div className="row-2">
         <div className="field">
           <label htmlFor="st">School type</label>
-          <select id="st" value={f.schoolType} onChange={set("schoolType")}>
-            <option>Public</option><option>Charter</option><option>Private</option><option>Home</option>
-          </select>
+          <Select id="st" value={f.schoolType} onChange={(v) => setF({ ...f, schoolType: v })} options={[{ value: "Public", label: "Public" }, { value: "Charter", label: "Charter" }, { value: "Private", label: "Private" }, { value: "Home", label: "Home school" }]} />
         </div>
         <div className="field"><label htmlFor="la">Preferred language</label><input id="la" value={f.language} onChange={set("language")} /></div>
       </div>

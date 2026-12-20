@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { BOROUGHS, INCOME_BANDS, SUBJECTS, isOnline, type Provider } from "@/lib/programs";
+import { Select, opts, type SelectOption } from "./Select";
 
 type Student = { firstName: string; grade: string; school: string; schoolType: string; subjects: string[] };
 const GRADES = ["K", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"];
@@ -31,12 +32,12 @@ export function FamilyApplication({ providers, preselected, online = false }: { 
     () => (showAll || !f.borough ? open : open.filter((p) => p.borough === f.borough || (online && isOnline(p)))),
     [open, f.borough, showAll, online],
   );
-  const options = (exclude?: string) =>
-    nearby.filter((p) => String(p.id) !== exclude).map((p) => (
-      <option key={p.id} value={p.id}>
-        {p.name}: {p.neighborhood ? `${p.neighborhood}, ` : ""}{p.borough}{online && isOnline(p) ? " or online" : ""} ({p.subjects.slice(0, 3).join(", ")})
-      </option>
-    ));
+  const options = (exclude?: string): SelectOption[] =>
+    nearby.filter((p) => String(p.id) !== exclude).map((p) => ({
+      value: String(p.id),
+      label: p.name,
+      hint: `${p.neighborhood ? `${p.neighborhood}, ` : ""}${p.borough}${online && isOnline(p) ? " or online" : ""} · ${p.subjects.slice(0, 3).join(", ")}`,
+    }));
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -81,24 +82,16 @@ export function FamilyApplication({ providers, preselected, online = false }: { 
       <div className="row-2">
         <div className="field">
           <label htmlFor="bo">Borough</label>
-          <select id="bo" required value={f.borough} onChange={set("borough")}>
-            <option value="">Choose…</option>
-            {BOROUGHS.map((b) => <option key={b}>{b}</option>)}
-          </select>
+          <Select id="bo" required value={f.borough} onChange={(v) => setF({ ...f, borough: v })} options={opts(BOROUGHS)} />
         </div>
         <div className="field">
           <label htmlFor="hs">People in your household</label>
-          <select id="hs" value={f.householdSize} onChange={set("householdSize")}>
-            {Array.from({ length: 12 }, (_, i) => <option key={i + 1}>{i + 1}</option>)}
-          </select>
+          <Select id="hs" value={f.householdSize} onChange={(v) => setF({ ...f, householdSize: v })} options={opts(Array.from({ length: 12 }, (_, i) => i + 1))} />
         </div>
       </div>
       <div className="field">
         <label htmlFor="ib">Household income last year, before taxes</label>
-        <select id="ib" required value={f.incomeBand} onChange={set("incomeBand")}>
-          <option value="">Choose…</option>
-          {INCOME_BANDS.map((b) => <option key={b}>{b}</option>)}
-        </select>
+        <Select id="ib" required value={f.incomeBand} onChange={(v) => setF({ ...f, incomeBand: v })} options={opts(INCOME_BANDS)} />
         <span className="small muted">An estimate is fine. We confirm it later through a secure link, never on this form.</span>
       </div>
 
@@ -110,19 +103,15 @@ export function FamilyApplication({ providers, preselected, online = false }: { 
             <div className="field"><label htmlFor={`sf${i}`}>First name</label><input id={`sf${i}`} required value={s.firstName} onChange={(e) => setStudent(i, { firstName: e.target.value })} /></div>
             <div className="field">
               <label htmlFor={`sg${i}`}>Grade this school year</label>
-              <select id={`sg${i}`} required value={s.grade} onChange={(e) => setStudent(i, { grade: e.target.value })}>
-                <option value="">Choose…</option>
-                {GRADES.map((g) => <option key={g}>{g}</option>)}
-              </select>
+              <Select id={`sg${i}`} required value={s.grade} onChange={(v) => setStudent(i, { grade: v })}
+                options={GRADES.map((g) => ({ value: g, label: g === "K" ? "Kindergarten" : `Grade ${g}` }))} />
             </div>
           </div>
           <div className="row-2">
             <div className="field"><label htmlFor={`ss${i}`}>School name</label><input id={`ss${i}`} required value={s.school} onChange={(e) => setStudent(i, { school: e.target.value })} /></div>
             <div className="field">
               <label htmlFor={`st${i}`}>School type</label>
-              <select id={`st${i}`} value={s.schoolType} onChange={(e) => setStudent(i, { schoolType: e.target.value })}>
-                <option>Public</option><option>Charter</option><option>Private</option><option>Home</option>
-              </select>
+              <Select id={`st${i}`} value={s.schoolType} onChange={(v) => setStudent(i, { schoolType: v })} options={[{ value: "Public", label: "Public" }, { value: "Charter", label: "Charter" }, { value: "Private", label: "Private" }, { value: "Home", label: "Home school" }]} />
             </div>
           </div>
           <div className="field">
@@ -157,18 +146,17 @@ export function FamilyApplication({ providers, preselected, online = false }: { 
           </p>
           <div className="field">
             <label htmlFor="c1">First choice</label>
-            <select id="c1" value={choice1} onChange={(e) => { setChoice1(e.target.value); if (e.target.value === choice2) setChoice2(""); }}>
-              <option value="">No preference, match me</option>
-              {pre && !nearby.some((p) => p.id === pre.id) && <option value={pre.id}>{pre.name}: {pre.borough}</option>}
-              {options()}
-            </select>
+            <Select id="c1" value={choice1} onChange={(v) => { setChoice1(v); if (v === choice2) setChoice2(""); }}
+              options={[
+                { value: "", label: "No preference, match me" },
+                ...(pre && !nearby.some((p) => p.id === pre.id) ? [{ value: String(pre.id), label: pre.name, hint: pre.borough }] : []),
+                ...options(),
+              ]} />
           </div>
           <div className="field">
             <label htmlFor="c2">Second choice (optional)</label>
-            <select id="c2" value={choice2} onChange={(e) => setChoice2(e.target.value)} disabled={!choice1}>
-              <option value="">None</option>
-              {options(choice1)}
-            </select>
+            <Select id="c2" value={choice2} onChange={setChoice2} disabled={!choice1} placeholder="None"
+              options={[{ value: "", label: "None" }, ...options(choice1)]} />
           </div>
           {f.borough && (
             <label className="check small">

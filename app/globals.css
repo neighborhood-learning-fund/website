@@ -213,7 +213,7 @@ li { margin-bottom: 0.4em; }
 
 /* ---------- Provider directory and applications ---------- */
 .filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 12px; }
-.filters .field span { font-weight: 600; }
+.filters .field > label { font-weight: 600; }
 .provider-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; margin-top: 8px; }
 .provider-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 6px; border-top: 5px solid var(--sky); }
 .provider-card:nth-child(5n+2) { border-top-color: var(--yellow); }
@@ -294,3 +294,55 @@ fieldset.student { min-width: 0; }
 .copy-block p { margin: 0; color: var(--ink-2); line-height: 1.55; overflow-wrap: anywhere; }
 .copy-block { min-width: 0; }
 .small-btn { padding: 6px 16px !important; font-size: 0.9rem !important; min-height: 0 !important; }
+
+/* ---------- Custom dropdown (components/Select.tsx) ---------- */
+.sel { position: relative; width: 100%; min-width: 0; }
+.sel-trigger {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  font: inherit; text-align: left; color: var(--ink); cursor: pointer;
+  padding: 13px 14px 13px 16px; background: #fff;
+  border: 1.5px solid var(--line); border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(11, 37, 69, 0.04);
+  transition: border-color .15s, box-shadow .15s, background .15s;
+}
+.sel-trigger:hover { border-color: #b9d3ea; background: var(--paper-2); }
+.sel-trigger:focus-visible { outline: none; border-color: var(--sky); box-shadow: 0 0 0 4px rgba(56, 182, 255, 0.22); }
+.sel.open .sel-trigger { border-color: var(--sky); box-shadow: 0 0 0 4px rgba(56, 182, 255, 0.22); background: #fff; }
+.sel.invalid .sel-trigger { border-color: var(--danger); box-shadow: 0 0 0 4px rgba(217, 58, 63, 0.14); }
+.sel.disabled .sel-trigger { cursor: not-allowed; background: var(--paper-2); color: var(--ink-2); opacity: .7; }
+.sel-value { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sel-value.placeholder { color: #8a9ab0; }
+.sel-chevron {
+  flex: none; width: 26px; height: 26px; padding: 5px; border-radius: 8px;
+  color: var(--sky-deep); background: var(--sky-tint);
+  transition: transform .2s ease, background .15s, color .15s;
+}
+.sel.open .sel-chevron { transform: rotate(180deg); background: var(--sky); color: #fff; }
+.sel.disabled .sel-chevron { background: var(--line); color: var(--ink-2); }
+
+.sel-list {
+  position: absolute; z-index: 40; left: 0; right: 0; top: calc(100% + 6px);
+  margin: 0; padding: 6px; list-style: none;
+  max-height: 280px; overflow-y: auto; overscroll-behavior: contain;
+  background: #fff; border: 1.5px solid var(--line); border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(11, 37, 69, 0.16), 0 2px 6px rgba(11, 37, 69, 0.06);
+  animation: sel-in .14s ease-out;
+}
+.sel-list.up { top: auto; bottom: calc(100% + 6px); animation-name: sel-in-up; }
+@keyframes sel-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@keyframes sel-in-up { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.sel-opt {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 12px; border-radius: 9px; cursor: pointer; color: var(--ink);
+}
+.sel-opt.active { background: var(--sky-tint); }
+.sel-opt.chosen { font-weight: 600; color: var(--sky-deep); }
+.sel-opt-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.sel-hint { font-size: .85rem; font-weight: 400; color: var(--ink-2); }
+.sel-check { flex: none; color: var(--sky-deep); }
+.sel-native {
+  position: absolute; left: 0; bottom: 0; width: 100%; height: 1px;
+  opacity: 0; pointer-events: none; border: 0; padding: 0; margin: 0;
+}
+.field .sel-native { padding: 0; border: 0; min-width: 0; }
+@media (prefers-reduced-motion: reduce) { .sel-chevron, .sel-list { transition: none; animation: none; } }
