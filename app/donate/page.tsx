@@ -23,6 +23,9 @@ export default function DonatePage() {
             <li>Gifts can&apos;t be designated for a particular student.</li>
           </ul>
           <p className="small muted">
+            Looking for tutoring help for your child? You don&apos;t need to give. <Link href="/families">Apply on the families page</Link>.
+          </p>
+          <p className="small muted">
             Questions? See the <Link href="/faq">FAQ</Link> or email <a href={`mailto:${org.email}`}>{org.email}</a>.
           </p>
         </div>

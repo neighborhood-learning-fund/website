@@ -65,9 +65,9 @@ export default function Home() {
           </div>
           <div className="grid-2">
             <div className="card"><div className="stat">90%+</div><p className="muted small">of income to scholarships, by law</p></div>
-            <div className="card"><div className="stat">$0</div><p className="muted small">cost to families. We pay tutors directly</p></div>
+            <div className="card"><div className="stat">$0</div><p className="muted small">up front for families. We pay tutors directly</p></div>
             <div className="card"><div className="stat">K–12</div><p className="muted small">students across New York</p></div>
-            <div className="card"><div className="stat">~95%</div><p className="muted small">of households fall under the income limit</p></div>
+            <div className="card"><div className="stat">${org.awardCap.toLocaleString()}</div><p className="muted small">scholarship per student, per year</p></div>
           </div>
         </div>
       </section>
@@ -77,8 +77,9 @@ export default function Home() {
           <div className="card">
             <h3>For parents</h3>
             <p className="muted">
-              If your child attends a New York public school, most families qualify. Tell us what help your child needs
-              and we&apos;ll reach out when applications open for the 2027–28 school year.
+              If your child attends a New York public school, you may qualify for a tutoring scholarship. Applying is free
+              and separate from donating. Tell us what help your child needs and we&apos;ll reach out when applications open
+              for the 2027–28 school year.
             </p>
             <Link href="/families" className="btn secondary">Join the family list</Link>
           </div>

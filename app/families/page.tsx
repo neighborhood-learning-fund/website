@@ -9,15 +9,22 @@ export default function Families() {
       <div className="wrap grid-2" style={{ alignItems: "start", gap: 56 }}>
         <div>
           <div className="eyebrow">For families</div>
-          <h1>Free tutoring for your child, paid for by your neighbors.</h1>
+          <h1>Tutoring for your child at no cost to you, up to ${org.awardCap.toLocaleString()} a year, paid for by your neighbors.</h1>
           <p className="lede">
             We give scholarships of up to ${org.awardCap.toLocaleString()} a year for tutoring, reading and math help,
-            and special-needs support. We pay the tutor directly, so you never pay up front.
+            and special-needs support, while funds last. We pay the tutor directly, so you never pay up front.
           </p>
+          <div className="card" style={{ marginTop: 16 }}>
+            <strong>Applying is separate from donating.</strong>
+            <p className="muted small" style={{ marginBottom: 0 }}>
+              Families never have to give anything, and applying is free. The donate page is only for people who want to
+              fund scholarships. Everything for families is on this page.
+            </p>
+          </div>
           <h3>Who qualifies</h3>
           <ul className="muted">
             <li>Students in kindergarten through grade 12 who live in New York.</li>
-            <li>Household income under the federal limit for your county and family size. Most families qualify.</li>
+            <li>Household income under the federal limit for your county and family size, which is about three times the area&apos;s median income. Many families qualify.</li>
             <li>Public school students come first. Students at other schools can also apply.</li>
           </ul>
           <h3>What happens next</h3>

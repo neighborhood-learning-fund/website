@@ -29,11 +29,15 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Which students qualify?",
-    a: "New York students in kindergarten through grade 12 who are eligible to attend public school, with household income under the federal limit for their county and family size. Most families qualify. Public school students get priority, followed by federal priority for returning students and their siblings.",
+    a: "New York students in kindergarten through grade 12 who are eligible to attend public school, with household income under the federal limit for their county and family size (about three times the area median income). Many families qualify. Public school students get priority, followed by federal priority for returning students and their siblings.",
+  },
+  {
+    q: "Do families have to donate to get a scholarship?",
+    a: "No. Applying for a scholarship is free and completely separate from giving. Families never pay us anything, and donors can't direct their gift to a particular child.",
   },
   {
     q: "What does a scholarship pay for?",
-    a: "Tutoring, reading and math help, special-needs support and after-school academic programs from approved providers. We pay providers directly.",
+    a: "Tutoring, reading and math help, special-needs support and after-school academic programs from approved providers, up to the scholarship amount. We pay providers directly, so families never pay up front for covered services.",
   },
   {
     q: "How much goes to overhead?",
