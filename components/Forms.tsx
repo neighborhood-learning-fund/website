@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { BOROUGHS, FORMATS, GRADE_BANDS, RATE_CAPS, SUBJECTS } from "@/lib/programs";
+import { BOROUGHS, GRADE_BANDS, RATE_CAPS, SUBJECTS, formatsFor } from "@/lib/programs";
 
 async function post(url: string, body: unknown): Promise<{ ok: boolean; data: any }> {
   const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
@@ -233,7 +233,7 @@ function Chips({ items, value, onChange }: { items: readonly string[]; value: st
   );
 }
 
-export function ProviderForm() {
+export function ProviderForm({ online = false }: { online?: boolean }) {
   const [f, setF] = useState({
     businessName: "", contactName: "", email: "", phone: "", website: "", address: "", services: "", languages: "English",
     tutorCount: "", tutorQualifications: "", rateOneOnOne: "", rateGroup: "",
@@ -290,7 +290,7 @@ export function ProviderForm() {
       <h3 className="form-step">2. Your tutoring</h3>
       <div className="field"><span className="legend">Subjects</span><Chips items={SUBJECTS} value={subjects} onChange={setSubjects} /></div>
       <div className="field"><span className="legend">Grades</span><Chips items={GRADE_BANDS} value={grades} onChange={setGrades} /></div>
-      <div className="field"><span className="legend">Format</span><Chips items={FORMATS} value={formats} onChange={setFormats} /></div>
+      <div className="field"><span className="legend">Format</span><Chips items={formatsFor(online)} value={formats} onChange={setFormats} /></div>
       <div className="field"><label htmlFor="sv">Describe your program for families (1–3 sentences)</label><textarea id="sv" rows={3} required value={f.services} onChange={set("services")} /></div>
       <div className="row-2">
         <div className="field"><label htmlFor="lg">Languages tutors speak</label><input id="lg" value={f.languages} onChange={set("languages")} /></div>
@@ -312,7 +312,11 @@ export function ProviderForm() {
       <h3 className="form-step">4. Confirm</h3>
       <label className="check"><input type="checkbox" checked={checks.screening} onChange={tick("screening")} /><span>Every tutor passes a criminal background check and sex-offender registry check before working with students.</span></label>
       <label className="check"><input type="checkbox" checked={checks.insurance} onChange={tick("insurance")} /><span>We carry general liability insurance of at least $1 million per occurrence, or will before our first session.</span></label>
-      <label className="check"><input type="checkbox" checked={checks.outsideHome} onChange={tick("outsideHome")} /><span>Sessions happen outside the student&apos;s home: at our center, a school, a library or another community space.</span></label>
+      <label className="check"><input type="checkbox" checked={checks.outsideHome} onChange={tick("outsideHome")} /><span>
+          {online
+            ? "Sessions happen in person outside the student\u2019s home (our center, a school, a library or another community space), or online by live video with a parent or guardian able to see every session."
+            : "Sessions happen outside the student\u2019s home: at our center, a school, a library or another community space."}
+        </span></label>
       <label className="check"><input type="checkbox" checked={checks.terms} onChange={tick("terms")} /><span>We&apos;ll invoice the Fund monthly with attendance, and we never give anything to donors.</span></label>
       {err && <p className="error" role="alert">{err}</p>}
       <button className="btn" disabled={state === "busy" || !allChecked}>{state === "busy" ? "Sending…" : "Submit application"}</button>

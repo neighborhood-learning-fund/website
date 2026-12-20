@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { TutorDirectory } from "@/components/TutorDirectory";
-import { familyApplicationsOpen, org } from "@/lib/config";
+import { familyApplicationsOpen, onlineTutoringAllowed, org } from "@/lib/config";
 import { listApprovedProviders } from "@/lib/providers";
 
 export const metadata = { title: "Find a tutor" };
@@ -9,6 +9,7 @@ export const revalidate = 300;
 export default async function Tutors() {
   const providers = await listApprovedProviders();
   const applyOpen = familyApplicationsOpen();
+  const online = onlineTutoringAllowed();
 
   return (
     <section className="section">
@@ -16,8 +17,8 @@ export default async function Tutors() {
         <div className="eyebrow">Approved providers</div>
         <h1 className="page-title">Find a tutor near you.</h1>
         <p className="lede" style={{ maxWidth: 760 }}>
-          Every provider here has signed our agreement, uses qualified, background-checked tutors and meets in person
-          outside your home. Pick one, and if your child gets a scholarship, we pay them directly, up to $
+          Every provider here has signed our agreement, uses qualified, background-checked tutors and meets{" "}
+          {online ? "in person outside your home or by live video" : "in person outside your home"}. Pick one, and if your child gets a scholarship, we pay them directly, up to $
           {org.awardCap.toLocaleString()} a year.
         </p>
 
@@ -41,7 +42,7 @@ export default async function Tutors() {
                 we&apos;ll email you the day they open.
               </div>
             )}
-            <TutorDirectory providers={providers} applyOpen={applyOpen} />
+            <TutorDirectory providers={providers} applyOpen={applyOpen} online={online} />
           </div>
         )}
       </div>

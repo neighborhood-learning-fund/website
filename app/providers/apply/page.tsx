@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ProviderForm } from "@/components/Forms";
+import { onlineTutoringAllowed } from "@/lib/config";
 
 export const metadata = { title: "Provider application" };
 
@@ -13,7 +14,7 @@ export default function ProviderApply() {
           About 10 minutes. We review every application within two weeks. <Link href="/providers">What we ask of providers</Link>
         </p>
         <div className="card" style={{ marginTop: 24 }}>
-          <ProviderForm />
+          <ProviderForm online={onlineTutoringAllowed()} />
         </div>
       </div>
     </section>

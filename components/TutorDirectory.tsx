@@ -2,22 +2,24 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { BOROUGHS, GRADE_BANDS, SUBJECTS, type Provider } from "@/lib/programs";
+import { BOROUGHS, GRADE_BANDS, SUBJECTS, formatsFor, isOnline, type Provider } from "@/lib/programs";
 
-export function TutorDirectory({ providers, applyOpen }: { providers: Provider[]; applyOpen: boolean }) {
+export function TutorDirectory({ providers, applyOpen, online = false }: { providers: Provider[]; applyOpen: boolean; online?: boolean }) {
   const [borough, setBorough] = useState("");
   const [subject, setSubject] = useState("");
   const [grade, setGrade] = useState("");
+  const [format, setFormat] = useState("");
 
   const shown = useMemo(
     () =>
       providers.filter(
         (p) =>
-          (!borough || p.borough === borough) &&
+          (!borough || p.borough === borough || (online && isOnline(p))) &&
           (!subject || p.subjects.includes(subject)) &&
-          (!grade || p.grades.includes(grade)),
+          (!grade || p.grades.includes(grade)) &&
+          (!format || p.formats.includes(format)),
       ),
-    [providers, borough, subject, grade],
+    [providers, borough, subject, grade, format, online],
   );
 
   return (
@@ -44,6 +46,15 @@ export function TutorDirectory({ providers, applyOpen }: { providers: Provider[]
             {GRADE_BANDS.map((g) => <option key={g}>{g}</option>)}
           </select>
         </label>
+        {online && (
+          <label className="field">
+            <span className="small muted">Format</span>
+            <select value={format} onChange={(e) => setFormat(e.target.value)}>
+              <option value="">In person or online</option>
+              {formatsFor(true).map((f) => <option key={f}>{f}</option>)}
+            </select>
+          </label>
+        )}
       </div>
 
       <p className="small muted" aria-live="polite">
@@ -67,6 +78,7 @@ export function TutorDirectory({ providers, applyOpen }: { providers: Provider[]
               <p className="small muted provider-where">
                 {p.neighborhood ? `${p.neighborhood}, ` : ""}
                 {p.borough}
+                {online && isOnline(p) ? " · also online, any borough" : ""}
               </p>
               {p.description && <p className="small">{p.description}</p>}
               <dl className="provider-facts small">

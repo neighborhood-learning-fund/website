@@ -27,6 +27,13 @@ export function donationsOpen(): boolean {
   return orgStatus() === "approved" && process.env.DONATIONS_OPEN === "true";
 }
 
+// Online tutoring switch. Off until the IRS's final 25F rules say online tutoring counts.
+// To turn on: set ONLINE_TUTORING_ALLOWED=true in Vercel and redeploy. Website forms, the provider directory
+// and the family application all adjust; also swap in the "online" clauses from the provider program doc.
+export function onlineTutoringAllowed(): boolean {
+  return process.env.ONLINE_TUTORING_ALLOWED === "true";
+}
+
 // Family applications (with provider choice) open in spring 2027: set FAMILY_APPLICATIONS_OPEN=true in Vercel.
 // Until then /families/apply shows the interest list instead.
 export function familyApplicationsOpen(): boolean {

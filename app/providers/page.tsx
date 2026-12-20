@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { org } from "@/lib/config";
+import { onlineTutoringAllowed, org } from "@/lib/config";
 import { RATE_CAPS } from "@/lib/programs";
 
 export const metadata = { title: "For tutors and programs" };
 
 export default function Providers() {
+  const online = onlineTutoringAllowed();
   return (
     <>
       <section className="section">
@@ -48,9 +49,11 @@ export default function Providers() {
               </p>
             </div>
             <div className="card">
-              <h3>Outside the home</h3>
+              <h3>{online ? "In person or live online" : "Outside the home"}</h3>
               <p className="muted small">
-                Sessions happen at your center, a school, a library or another community space in the five boroughs.
+                {online
+                  ? "Sessions happen at your center, a school, a library or another community space in the five boroughs, or by live video with a parent or guardian able to see each session. "
+                  : "Sessions happen at your center, a school, a library or another community space in the five boroughs. "}
                 You carry general liability insurance of at least $1 million per occurrence.
               </p>
             </div>

@@ -1,4 +1,5 @@
-import { BOROUGHS, FORMATS, GRADE_BANDS, SUBJECTS } from "@/lib/programs";
+import { onlineTutoringAllowed } from "@/lib/config";
+import { BOROUGHS, GRADE_BANDS, SUBJECTS, formatsFor } from "@/lib/programs";
 import { supabaseAdmin } from "@/lib/supabase";
 
 export const runtime = "nodejs";
@@ -47,7 +48,7 @@ export async function POST(req: Request) {
     boroughs,
     subjects: pickList(b.subjects, SUBJECTS),
     grades: pickList(b.grades, GRADE_BANDS),
-    formats: pickList(b.formats, FORMATS),
+    formats: pickList(b.formats, formatsFor(onlineTutoringAllowed())),
     languages: clip(b.languages, 200) || null,
     tutor_count: Number.isFinite(tutorCount) && tutorCount > 0 ? Math.min(tutorCount, 10000) : null,
     tutor_qualifications: qualifications,

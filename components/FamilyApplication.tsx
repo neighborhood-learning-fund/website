@@ -1,13 +1,13 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { BOROUGHS, INCOME_BANDS, SUBJECTS, type Provider } from "@/lib/programs";
+import { BOROUGHS, INCOME_BANDS, SUBJECTS, isOnline, type Provider } from "@/lib/programs";
 
 type Student = { firstName: string; grade: string; school: string; schoolType: string; subjects: string[] };
 const GRADES = ["K", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"];
 const blankStudent = (): Student => ({ firstName: "", grade: "", school: "", schoolType: "Public", subjects: [] });
 
-export function FamilyApplication({ providers, preselected }: { providers: Provider[]; preselected?: number }) {
+export function FamilyApplication({ providers, preselected, online = false }: { providers: Provider[]; preselected?: number; online?: boolean }) {
   const pre = providers.find((p) => p.id === preselected);
   const [f, setF] = useState({
     parentName: "", email: "", phone: "", address: "", borough: pre?.borough ?? "", householdSize: "3",
@@ -28,13 +28,13 @@ export function FamilyApplication({ providers, preselected }: { providers: Provi
 
   const open = providers.filter((p) => p.accepting_students);
   const nearby = useMemo(
-    () => (showAll || !f.borough ? open : open.filter((p) => p.borough === f.borough)),
-    [open, f.borough, showAll],
+    () => (showAll || !f.borough ? open : open.filter((p) => p.borough === f.borough || (online && isOnline(p)))),
+    [open, f.borough, showAll, online],
   );
   const options = (exclude?: string) =>
     nearby.filter((p) => String(p.id) !== exclude).map((p) => (
       <option key={p.id} value={p.id}>
-        {p.name} — {p.neighborhood ? `${p.neighborhood}, ` : ""}{p.borough} ({p.subjects.slice(0, 3).join(", ")})
+        {p.name} — {p.neighborhood ? `${p.neighborhood}, ` : ""}{p.borough}{online && isOnline(p) ? " or online" : ""} ({p.subjects.slice(0, 3).join(", ")})
       </option>
     ));
 
@@ -152,7 +152,7 @@ export function FamilyApplication({ providers, preselected }: { providers: Provi
       ) : (
         <>
           <p className="small muted">
-            {f.borough && !showAll ? `Showing providers in ${f.borough}. ` : ""}
+            {f.borough && !showAll ? `Showing providers in ${f.borough}${online ? " and online" : ""}. ` : ""}
             <a href="/tutors" target="_blank" rel="noopener">Compare providers</a> in a new tab.
           </p>
           <div className="field">

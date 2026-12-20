@@ -8,7 +8,7 @@ const COLUMNS =
 const DEMO: Provider[] = [
   { id: 1, slug: "demo-bronx", name: "Sample Learning Center", description: "One-on-one reading and math for K–8 with certified teachers.", borough: "Bronx", neighborhood: "Fordham", address: "Sample address", website: null, phone: null, subjects: ["Reading", "Math"], grades: ["K–2", "3–5", "6–8"], formats: ["One-on-one", "Small group"], languages: "English, Spanish", accepting_students: true },
   { id: 2, slug: "demo-brooklyn", name: "Sample Math Studio", description: "Small-group math from arithmetic through algebra.", borough: "Brooklyn", neighborhood: "Bed-Stuy", address: "Sample address", website: null, phone: null, subjects: ["Math", "Test prep"], grades: ["3–5", "6–8", "9–12"], formats: ["Small group"], languages: "English", accepting_students: true },
-  { id: 3, slug: "demo-queens", name: "Sample Tutoring Co-op", description: "Writing and science tutoring at the library.", borough: "Queens", neighborhood: "Jamaica", address: "Sample address", website: null, phone: null, subjects: ["Writing", "Science", "Homework help"], grades: ["6–8", "9–12"], formats: ["One-on-one"], languages: "English, Bengali", accepting_students: false },
+  { id: 3, slug: "demo-queens", name: "Sample Tutoring Co-op", description: "Writing and science tutoring at the library.", borough: "Queens", neighborhood: "Jamaica", address: "Sample address", website: null, phone: null, subjects: ["Writing", "Science", "Homework help"], grades: ["6–8", "9–12"], formats: ["One-on-one", "Online"], languages: "English, Bengali", accepting_students: true },
 ];
 
 export async function listApprovedProviders(): Promise<Provider[]> {

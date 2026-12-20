@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { FamilyApplication } from "@/components/FamilyApplication";
 import { FamilyForm } from "@/components/Forms";
-import { familyApplicationsOpen, org } from "@/lib/config";
+import { familyApplicationsOpen, onlineTutoringAllowed, org } from "@/lib/config";
 import { listApprovedProviders } from "@/lib/providers";
 
 export const metadata = { title: "Apply for a tutoring scholarship" };
@@ -48,7 +48,7 @@ export default async function Apply({ searchParams }: { searchParams: Promise<{ 
           scholarship, we pay the provider directly, up to ${org.awardCap.toLocaleString()} a year.
         </p>
         <div className="card" style={{ marginTop: 24 }}>
-          <FamilyApplication providers={providers} preselected={preselected} />
+          <FamilyApplication providers={providers} preselected={preselected} online={onlineTutoringAllowed()} />
         </div>
       </div>
     </section>

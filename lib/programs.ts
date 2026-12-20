@@ -5,6 +5,10 @@ export const BOROUGHS = ["Bronx", "Brooklyn", "Manhattan", "Queens", "Staten Isl
 export const SUBJECTS = ["Math", "Reading", "Writing", "Science", "Test prep", "Homework help", "Special needs support"] as const;
 export const GRADE_BANDS = ["K–2", "3–5", "6–8", "9–12"] as const;
 export const FORMATS = ["One-on-one", "Small group"] as const;
+export const ONLINE = "Online";
+// Formats a provider can offer; "Online" only once the online tutoring switch is on.
+export const formatsFor = (online: boolean): string[] => (online ? [...FORMATS, ONLINE] : [...FORMATS]);
+export const isOnline = (p: { formats: string[] }) => p.formats.includes(ONLINE);
 
 // Board-set rate caps for 2027. Keep in sync with the provider standards doc and the providers table checks.
 export const RATE_CAPS = { oneOnOne: 90, groupPerStudent: 45 } as const;
