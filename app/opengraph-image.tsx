@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
+import { org } from "@/lib/config";
 
-export const alt = "Neighborhood Learning Fund of New York: tutoring scholarships for New York students";
+export const alt = `${org.name}: ${org.headlineLead} ${org.headlineHighlight}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -15,12 +16,15 @@ export default function OG() {
       <div style={{ width: "100%", height: "100%", display: "flex", background: "#E7F6FF", padding: 72, position: "relative" }}>
         <div style={{ display: "flex", flexDirection: "column", width: 640, justifyContent: "center" }}>
           <div style={{ fontSize: 26, fontWeight: 700, letterSpacing: 3, color: "#0A6FBF", textTransform: "uppercase" }}>Neighborhood Learning Fund</div>
-          <div style={{ fontSize: 68, fontWeight: 800, color: "#0B2545", lineHeight: 1.05, marginTop: 18 }}>Tutoring for every kid on the block.</div>
-          <div style={{ fontSize: 30, color: "#4B5B70", marginTop: 24 }}>Give up to $1,700 and claim it back as a federal tax credit.</div>
+          <div style={{ display: "flex", flexDirection: "column", fontSize: 54, fontWeight: 800, color: "#0B2545", lineHeight: 1.08, marginTop: 18 }}>
+            <span>{org.headlineLead}</span>
+            <div style={{ display: "flex", alignSelf: "flex-start", background: "#FFC83D", padding: "2px 12px", marginLeft: -12, marginTop: 8, borderRadius: 8 }}>{org.headlineHighlight}</div>
+          </div>
+          <div style={{ fontSize: 28, color: "#4B5B70", marginTop: 26 }}>{org.pitch}</div>
         </div>
-        <div style={{ display: "flex", alignItems: "flex-end", gap: 14, position: "absolute", right: 72, bottom: 72 }}>
+        <div style={{ display: "flex", alignItems: "flex-end", gap: 10, position: "absolute", right: 64, bottom: 64 }}>
           {BOOKS.map((b, i) => (
-            <div key={i} style={{ width: 58, height: b.h, background: b.c, borderRadius: 10, display: "flex" }} />
+            <div key={i} style={{ width: 42, height: b.h * 0.9, background: b.c, borderRadius: 8, display: "flex" }} />
           ))}
         </div>
         <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 14, display: "flex" }}>

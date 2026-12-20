@@ -28,7 +28,7 @@ export default function Home() {
           <div className="hero-copy">
             <div className="eyebrow">A New York nonprofit for public school students</div>
             <h1>
-              Keep your tax dollars in New York, <span className="hl">tutoring kids on your block.</span>
+              {org.headlineLead} <span className="hl">{org.headlineHighlight}</span>
             </h1>
             <p className="lede">
               Give up to $1,700 to fund tutoring for New York students, then claim it back dollar for dollar as a federal

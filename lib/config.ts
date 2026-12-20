@@ -6,6 +6,11 @@ export const org = {
   ein: process.env.NEXT_PUBLIC_ORG_EIN || "pending",
   email: process.env.NEXT_PUBLIC_ORG_EMAIL || "hello@neighborhoodlearningfund.org",
   address: process.env.NEXT_PUBLIC_ORG_ADDRESS || "[Mailing address], New York, NY",
+  // Homepage headline. The homepage, link previews (iMessage, social) and page metadata all read these,
+  // so change them here and everything updates together.
+  headlineLead: "The same taxes you already pay,",
+  headlineHighlight: "now tutoring New York kids.",
+  pitch: "Give up to $1,700 and claim it back dollar for dollar as a federal tax credit.",
   creditCap: 1700,
   awardCap: 2000,
 };

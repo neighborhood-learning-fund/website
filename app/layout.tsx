@@ -6,21 +6,21 @@ import { Footer, Header, StatusBanner } from "@/components/SiteChrome";
 import { org, siteUrl } from "@/lib/config";
 
 
-const description =
-  "A New York nonprofit funding tutoring for public school students. Give up to $1,700 and you may claim it back as a federal tax credit.";
+const headline = `${org.headlineLead} ${org.headlineHighlight}`;
+const description = `${headline} ${org.pitch} A New York nonprofit funding tutoring for K–12 students.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
-  title: { default: `${org.name} | Tutoring scholarships for New York students`, template: `%s | ${org.name}` },
+  title: { default: `${org.name} | ${headline}`, template: `%s | ${org.name}` },
   description,
   openGraph: {
-    title: `${org.name} | Tutoring scholarships for New York students`,
+    title: headline,
     description,
     siteName: org.name,
     type: "website",
     locale: "en_US",
   },
-  twitter: { card: "summary_large_image", title: org.name, description },
+  twitter: { card: "summary_large_image", title: headline, description },
 };
 
 export const viewport: Viewport = { themeColor: "#38b6ff" };
