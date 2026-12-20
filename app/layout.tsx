@@ -12,7 +12,8 @@ const description = `${headline} ${org.pitch} A New York nonprofit funding tutor
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
   title: { default: `NYC Tutoring Scholarships & $1,700 Tax Credit | ${org.name}`, template: `%s | ${org.name}` },
-  ...(process.env.GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } } : {}),
+  // Google Search Console ownership (neighborhoodlearningfund@gmail.com). Not a secret.
+  verification: { google: "CUWZPo5Imn_tHKqP_vCGMB1quBtLm7DinxjMEYjukYg" },
   description,
   openGraph: {
     title: headline,
