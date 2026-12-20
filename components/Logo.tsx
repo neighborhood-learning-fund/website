@@ -27,7 +27,7 @@ export function Wordmark({ light = false }: { light?: boolean }) {
   return (
     <span className={`wordmark${light ? " light" : ""}`}>
       <span className="wordmark-name">Neighborhood Learning Fund</span>
-      <span className="wordmark-sub">of New York</span>
+      <span className="wordmark-sub">New York City</span>
     </span>
   );
 }

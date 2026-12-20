@@ -1,7 +1,7 @@
 // Organization details. Fill these in once the Department of State and IRS filings are done.
 export const org = {
   name: "Neighborhood Learning Fund",
-  legalName: "Neighborhood Learning Fund of New York, Inc.",
+  legalName: "Neighborhood Learning Fund, Inc.",
   tagline: "Tutoring scholarships for New York public school students, funded by neighbors.",
   ein: process.env.NEXT_PUBLIC_ORG_EIN || "pending",
   email: process.env.NEXT_PUBLIC_ORG_EMAIL || "hello@neighborhoodlearningfund.org",
