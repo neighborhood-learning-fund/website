@@ -241,3 +241,18 @@ fieldset.student legend { font-weight: 700; padding: 0 6px; }
 }
 fieldset.student { min-width: 0; }
 .field select, .field input:not([type=checkbox]), .field textarea { min-width: 0; max-width: 100%; width: 100%; }
+
+/* One gift, one kid */
+.credit-kid { margin: 0 -28px -28px; padding: 14px 28px; border-radius: 0 0 24px 24px; background: #dcf6e9; color: #156b43; font-weight: 700; text-align: center; }
+.credit-total:has(+ .credit-kid) { margin-bottom: 0; border-radius: 0; }
+.one-for-one { padding-top: 72px; }
+.equation { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: stretch; gap: 16px; margin-top: 36px; }
+.eq-tile { border-radius: var(--radius); padding: 28px 20px; text-align: center; display: flex; flex-direction: column; justify-content: center; }
+.eq-tile p { margin: 6px 0 0; color: var(--ink-2); }
+.eq-num { font-family: var(--display); font-weight: 700; font-size: clamp(2rem, 6vw, 3.2rem); letter-spacing: -0.03em; color: var(--navy); line-height: 1; }
+.eq-sign { align-self: center; font-family: var(--display); font-weight: 700; font-size: 2.4rem; color: var(--sky-deep); }
+@media (max-width: 760px) {
+  .equation { grid-template-columns: 1fr; gap: 8px; }
+  .eq-sign { text-align: center; line-height: 1; }
+  .eq-sign.eq-arrow { transform: rotate(90deg); }
+}

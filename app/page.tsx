@@ -16,6 +16,11 @@ const ICONS = {
   receipt: "M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6",
   shield: "M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z M9 12l2 2 4-4",
   bank: "M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18",
+  pin: "M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z",
+  school: "M3 21h18M5 21V10l7-5 7 5v11M9 21v-5h6v5M12 10.5h.01",
+  check: "M20 6L9 17l-5-5",
+  pie: "M21 12A9 9 0 1 1 12 3v9zM14 3.3A9 9 0 0 1 20.7 10H14z",
+  tag: "M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9zM7.5 7.5h.01",
   users: "M16 19v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1M9 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM22 19v-1a4 4 0 0 0-3-3.9M16 4.1a3 3 0 0 1 0 5.8",
 };
 
@@ -31,10 +36,10 @@ export default function Home() {
               {org.headlineLead} <span className="hl">{org.headlineHighlight}</span>
             </h1>
             <ul className="lede lede-list">
-              <li>Give up to $1,700 to fund tutoring for NYC public school students.</li>
+              <li><strong>Give $1,700 and fund about one NYC public school student&apos;s year of tutoring.</strong></li>
               <li>Claim it back dollar for dollar as a federal tax credit.</li>
               <li>No kids needed: anyone who owes federal income tax can give.</li>
-              <li>The whole neighborhood gains when kids catch up.</li>
+              <li>Your gift stays in NYC, paid straight to vetted local tutors.</li>
             </ul>
             <div className="btn-row">
               <Link href="/donate" className="btn">{approved ? "Give $1,700" : "Get notified when giving opens"}</Link>
@@ -48,7 +53,41 @@ export default function Home() {
               <div className="credit-row"><span>You give in 2027</span><strong>$1,700</strong></div>
               <div className="credit-row"><span>Federal tax credit on your 2027 return</span><strong>−$1,700</strong></div>
               <div className="credit-total"><span>Your net cost, if you owe at least $1,700 in federal income tax</span><strong>$0</strong></div>
+              <div className="credit-kid">= about one NYC kid&apos;s year of tutoring</div>
             </aside>
+          </div>
+        </div>
+      </section>
+
+      <section className="section one-for-one">
+        <div className="wrap">
+          <div className="center">
+            <div className="eyebrow">One gift, one kid</div>
+            <h2>$1,700 in. $1,700 back. One kid tutored.</h2>
+            <p className="lede">The most you can give for the credit is the same as our largest scholarship, so one full gift funds about one student&apos;s year of tutoring.</p>
+          </div>
+          <div className="equation" role="group" aria-label="How one gift becomes one scholarship">
+            <div className="eq-tile c-red"><div className="eq-num">$1,700</div><p>you give</p></div>
+            <div className="eq-sign" aria-hidden="true">=</div>
+            <div className="eq-tile c-yellow"><div className="eq-num">$1,700</div><p>back on your federal taxes</p></div>
+            <div className="eq-sign eq-arrow" aria-hidden="true">→</div>
+            <div className="eq-tile c-green"><div className="eq-num">1 kid</div><p>a year of tutoring, about 38 hours in a small group</p></div>
+          </div>
+          <p className="small muted center" style={{ marginTop: 20 }}>Scholarships are up to ${org.awardCap.toLocaleString()} per student per year. At least 90% of what we raise goes to scholarships.</p>
+        </div>
+      </section>
+
+      <section className="section alt">
+        <div className="wrap">
+          <div className="eyebrow">Why give here</div>
+          <h2>Your federal tax, kept on your block.</h2>
+          <div className="grid-3" style={{ marginTop: 32 }}>
+            <div className="card top-red"><div className="icon-dot c-red"><Icon d={ICONS.tag} /></div><h3>One gift, one kid</h3><p className="muted">A $1,700 gift lines up with a $1,700 scholarship. Easy to explain, easy to see where it went.</p></div>
+            <div className="card top-sky"><div className="icon-dot c-sky"><Icon d={ICONS.school} /></div><h3>Built for public school kids</h3><p className="muted">Public school students come first, and we only fund tutoring. Never private school tuition.</p></div>
+            <div className="card top-yellow"><div className="icon-dot c-yellow"><Icon d={ICONS.pin} /></div><h3>Stays in NYC</h3><p className="muted">Every scholarship goes to an NYC student and an NYC tutor. Not a national pool.</p></div>
+            <div className="card top-green"><div className="icon-dot c-green"><Icon d={ICONS.check} /></div><h3>Vetted tutors, paid directly</h3><p className="muted">Approved providers with background checks and rate caps. We pay them, so families never front the money.</p></div>
+            <div className="card top-purple"><div className="icon-dot c-purple"><Icon d={ICONS.pie} /></div><h3>90%+ to scholarships</h3><p className="muted">The law requires it. We built our own software, so the rest stays lean.</p></div>
+            <div className="card top-orange"><div className="icon-dot c-orange"><Icon d={ICONS.heart} /></div><h3>Costs you nothing</h3><p className="muted">If you owe at least $1,700 in federal income tax, the credit gives it all back. Couples can give $3,400.</p></div>
           </div>
         </div>
       </section>
@@ -97,19 +136,6 @@ export default function Home() {
 
       <section className="section">
         <div className="wrap">
-          <div className="eyebrow">At a glance</div>
-          <h2>Simple rules, set by federal law.</h2>
-          <div className="grid-4" style={{ marginTop: 32 }}>
-            <div className="stat-card c-red"><div className="stat">$1,700</div><p className="muted small">federal credit per person, $3,400 per couple</p></div>
-            <div className="stat-card c-yellow"><div className="stat">${org.awardCap.toLocaleString()}</div><p className="muted small">scholarship per student, per year</p></div>
-            <div className="stat-card c-green"><div className="stat">90%+</div><p className="muted small">of income must go to scholarships</p></div>
-            <div className="stat-card c-purple"><div className="stat">K–12</div><p className="muted small">students across all five boroughs</p></div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section alt">
-        <div className="wrap">
           <div className="eyebrow">How we&apos;re run</div>
           <h2>Built to be trusted with your money.</h2>
           <div className="grid-3" style={{ marginTop: 32 }}>
@@ -125,7 +151,7 @@ export default function Home() {
         <div className="wrap">
           <div className="cta-band">
             <div>
-              <h2>Help a kid on your block catch up.</h2>
+              <h2>One gift. One kid&apos;s year of tutoring.</h2>
               <p>{approved ? "Give up to $1,700 today and claim it back on your 2027 taxes." : "We open for gifts once New York publishes its 2027 list. Get an email the day we do."}</p>
             </div>
             <div className="btn-row" style={{ marginTop: 0, justifyContent: "flex-end" }}>
