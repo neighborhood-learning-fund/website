@@ -90,6 +90,7 @@ export function Footer() {
               <li><Link href="/families">Apply for tutoring</Link></li>
               <li><Link href="/tutors">Find a tutor</Link></li>
               <li><Link href="/providers">Become a provider</Link></li>
+              <li><Link href="/schools">For schools and PTAs</Link></li>
               <li><Link href="/guides/payroll-giving-scholarship-tax-credit">For employers</Link></li>
             </ul>
           </div>

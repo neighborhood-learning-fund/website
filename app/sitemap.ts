@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/faq", 0.8, "monthly"],
     ["/tutors", 0.7, "weekly"],
     ["/providers", 0.6, "monthly"],
+    ["/schools", 0.6, "monthly"],
     ["/providers/apply", 0.4, "monthly"],
     ["/families/apply", 0.5, "monthly"],
     ["/about", 0.6, "monthly"],

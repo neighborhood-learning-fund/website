@@ -288,3 +288,9 @@ fieldset.student { min-width: 0; }
 .legal-links a { color: inherit; text-decoration: underline; }
 .social-links { display: flex; gap: 16px; flex-wrap: wrap; }
 .social-links a { color: inherit; font-weight: 600; }
+.copy-list { display: grid; gap: 16px; margin-top: 16px; }
+.copy-block { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
+.copy-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; }
+.copy-block p { margin: 0; color: var(--ink-2); line-height: 1.55; overflow-wrap: anywhere; }
+.copy-block { min-width: 0; }
+.small-btn { padding: 6px 16px !important; font-size: 0.9rem !important; min-height: 0 !important; }
