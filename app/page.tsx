@@ -36,20 +36,20 @@ export default function Home() {
               {org.headlineLead} <span className="hl">{org.headlineHighlight}</span>
             </h1>
             <ul className="lede lede-list">
-              <li><strong>Give $1,700 and fund ~1 NYC public school student&apos;s year of tutoring.</strong></li>
+              <li><strong>Give up to $1,700. A full $1,700 gift funds ~1 NYC public school student&apos;s year of tutoring.</strong></li>
               <li>Claim it back dollar for dollar as a federal tax credit.</li>
               <li>No kids needed: anyone who owes federal income tax can give.</li>
               <li>Your gift stays in NYC, paid straight to vetted local tutors.</li>
             </ul>
             <div className="btn-row">
-              <Link href="/donate" className="btn">{approved ? "Give $1,700" : "Get notified when giving opens"}</Link>
+              <Link href="/donate" className="btn">{approved ? "Give up to $1,700" : "Get notified when giving opens"}</Link>
               <Link href="/families" className="btn secondary">Get tutoring for my child</Link>
             </div>
           </div>
           <div className="hero-side">
             <HeroArt />
             <aside className="credit-card hero-card" aria-label="How the tax credit works">
-              <div className="eyebrow">How a $1,700 gift works</div>
+              <div className="eyebrow">How a full $1,700 gift works</div>
               <div className="credit-row"><span>You give in 2027</span><strong>$1,700</strong></div>
               <div className="credit-row"><span>Federal tax credit on your 2027 return</span><strong>−$1,700</strong></div>
               <div className="credit-total"><span>Your net cost, if you owe at least $1,700 in federal income tax</span><strong>$0</strong></div>
@@ -64,10 +64,10 @@ export default function Home() {
           <div className="center">
             <div className="eyebrow">One gift, one kid</div>
             <h2>$1,700 in. $1,700 back. One kid tutored.</h2>
-            <p className="lede">The most you can give for the credit is the same as our largest scholarship, so one full gift funds ~1 student&apos;s year of tutoring.</p>
+            <p className="lede">You can give any amount up to $1,700. That maximum is the same as our largest scholarship, so one full gift funds ~1 student&apos;s year of tutoring.</p>
           </div>
           <div className="equation" role="group" aria-label="How one gift becomes one scholarship">
-            <div className="eq-tile c-red"><div className="eq-num">$1,700</div><p>you give</p></div>
+            <div className="eq-tile c-red"><div className="eq-num">$1,700</div><p>you give (any amount up to $1,700)</p></div>
             <div className="eq-sign" aria-hidden="true">=</div>
             <div className="eq-tile c-yellow"><div className="eq-num">$1,700</div><p>back on your federal taxes</p></div>
             <div className="eq-sign eq-arrow" aria-hidden="true">→</div>
@@ -82,12 +82,12 @@ export default function Home() {
           <div className="eyebrow">Why give here</div>
           <h2>Your federal tax, kept on your block.</h2>
           <div className="grid-3" style={{ marginTop: 32 }}>
-            <div className="card top-red"><div className="icon-dot c-red"><Icon d={ICONS.tag} /></div><h3>One gift, one kid</h3><p className="muted">A $1,700 gift lines up with a $1,700 scholarship. Easy to explain, easy to see where it went.</p></div>
+            <div className="card top-red"><div className="icon-dot c-red"><Icon d={ICONS.tag} /></div><h3>One gift, one kid</h3><p className="muted">Give any amount up to $1,700. A full gift lines up with a $1,700 scholarship, so it&apos;s easy to see where it went.</p></div>
             <div className="card top-sky"><div className="icon-dot c-sky"><Icon d={ICONS.school} /></div><h3>Built for public school kids</h3><p className="muted">Public school students come first, and we only fund tutoring. Never private school tuition.</p></div>
             <div className="card top-yellow"><div className="icon-dot c-yellow"><Icon d={ICONS.pin} /></div><h3>Stays in NYC</h3><p className="muted">Every scholarship goes to an NYC student and an NYC tutor. Not a national pool.</p></div>
             <div className="card top-green"><div className="icon-dot c-green"><Icon d={ICONS.check} /></div><h3>Vetted tutors, paid directly</h3><p className="muted">Approved providers with background checks and rate caps. We pay them, so families never front the money.</p></div>
             <div className="card top-purple"><div className="icon-dot c-purple"><Icon d={ICONS.pie} /></div><h3>90%+ to scholarships</h3><p className="muted">The law requires it. We built our own software, so the rest stays lean.</p></div>
-            <div className="card top-orange"><div className="icon-dot c-orange"><Icon d={ICONS.heart} /></div><h3>Costs you nothing</h3><p className="muted">If you owe at least $1,700 in federal income tax, the credit gives it all back. Couples can give $3,400.</p></div>
+            <div className="card top-orange"><div className="icon-dot c-orange"><Icon d={ICONS.heart} /></div><h3>Costs you nothing</h3><p className="muted">If you owe at least $1,700 in federal income tax, the credit gives it all back. Couples can give up to $3,400.</p></div>
           </div>
         </div>
       </section>
