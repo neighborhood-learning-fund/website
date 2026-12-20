@@ -1,6 +1,6 @@
 import { org } from "@/lib/config";
 
-export const metadata = { title: `FAQ — ${org.name}` };
+export const metadata = { title: "FAQ" };
 
 const FAQ: { q: string; a: string }[] = [
   {

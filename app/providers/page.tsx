@@ -1,7 +1,7 @@
 import { ProviderForm } from "@/components/Forms";
 import { org } from "@/lib/config";
 
-export const metadata = { title: `For tutors and programs — ${org.name}` };
+export const metadata = { title: "For tutors and programs" };
 
 export default function Providers() {
   return (
@@ -9,7 +9,7 @@ export default function Providers() {
       <div className="wrap grid-2" style={{ alignItems: "start", gap: 56 }}>
         <div>
           <div className="eyebrow">For tutors and programs</div>
-          <h1>Get paid directly to tutor New York students.</h1>
+          <h1 className="page-title">Get paid directly to tutor New York students.</h1>
           <p className="lede">
             We approve established tutoring companies, nonprofits and after-school academic programs. Families choose
             from approved providers, and we pay you against itemized invoices.

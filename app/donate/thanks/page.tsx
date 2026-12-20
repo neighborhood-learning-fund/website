@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { org } from "@/lib/config";
 
-export const metadata = { title: `Thank you — ${org.name}` };
+export const metadata = { title: "Thank you" };
 
 export default function Thanks() {
   return (

@@ -1,6 +1,6 @@
 import { org, orgStatus } from "@/lib/config";
 
-export const metadata = { title: `About — ${org.name}` };
+export const metadata = { title: "About" };
 
 const BOARD = [
   { name: "[Director name]", role: "President" },
@@ -31,12 +31,12 @@ export default function About() {
           <div className="eyebrow">How we&apos;re run</div>
           <h2>Rules we follow, in plain language.</h2>
           <div className="grid-3" style={{ marginTop: 28 }}>
-            <div className="card"><h3>90% or more to scholarships</h3><p className="muted">Federal law requires it. Our Treasurer reports the ratio to the board at every meeting.</p></div>
-            <div className="card"><h3>A separate account</h3><p className="muted">Tax-credit gifts sit in their own bank account, apart from operating funds.</p></div>
-            <div className="card"><h3>Fair, written criteria</h3><p className="muted">Awards follow verified income and federal priority rules. Donors never pick recipients.</p></div>
-            <div className="card"><h3>No insider awards</h3><p className="muted">Directors, officers, major donors and their families can&apos;t receive scholarships.</p></div>
-            <div className="card"><h3>Independent board</h3><p className="muted">Most directors are independent, and anyone with a conflict sits out the vote.</p></div>
-            <div className="card"><h3>Public filings</h3><p className="muted">We file Form 990 with the IRS and CHAR500 with the New York Attorney General every year.</p></div>
+            <div className="card top-sky"><h3>90% or more to scholarships</h3><p className="muted">Federal law requires it. Our Treasurer reports the ratio to the board at every meeting.</p></div>
+            <div className="card top-green"><h3>A separate account</h3><p className="muted">Tax-credit gifts sit in their own bank account, apart from operating funds.</p></div>
+            <div className="card top-yellow"><h3>Fair, written criteria</h3><p className="muted">Awards follow verified income and federal priority rules. Donors never pick recipients.</p></div>
+            <div className="card top-red"><h3>No insider awards</h3><p className="muted">Directors, officers, major donors and their families can&apos;t receive scholarships.</p></div>
+            <div className="card top-purple"><h3>Independent board</h3><p className="muted">Most directors are independent, and anyone with a conflict sits out the vote.</p></div>
+            <div className="card top-orange"><h3>Public filings</h3><p className="muted">We file Form 990 with the IRS and CHAR500 with the New York Attorney General every year.</p></div>
           </div>
         </div>
       </section>
@@ -45,9 +45,13 @@ export default function About() {
         <div className="wrap grid-2">
           <div>
             <div className="eyebrow">Board of directors</div>
-            {BOARD.map((b, i) => (
-              <p key={i}><strong>{b.name}</strong><br /><span className="muted">{b.role}</span></p>
-            ))}
+            {BOARD.some((b) => b.name.startsWith("[")) ? (
+              <p className="muted">Our founding board of three directors is being seated in December 2026. Their names will be listed here.</p>
+            ) : (
+              BOARD.map((b, i) => (
+                <p key={i}><strong>{b.name}</strong><br /><span className="muted">{b.role}</span></p>
+              ))
+            )}
           </div>
           <div>
             <div className="eyebrow">Organization</div>

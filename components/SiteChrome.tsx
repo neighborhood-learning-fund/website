@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LogoMark } from "./Logo";
+import { LogoMark, Wordmark } from "./Logo";
 import { nyDisclosure, org, orgStatus } from "@/lib/config";
 
 export function StatusBanner() {
@@ -28,12 +28,8 @@ export function Header() {
     <header className="header">
       <div className="wrap">
         <Link href="/" className="brand" aria-label={`${org.name} home`}>
-          <LogoMark />
-          <span>
-            <span className="brand-name">{org.name}</span>
-            <br />
-            <span className="brand-sub">of New York</span>
-          </span>
+          <LogoMark size={44} />
+          <Wordmark />
         </Link>
         <nav className="nav" aria-label="Main">
           <Link href="/families">For families</Link>
@@ -42,6 +38,16 @@ export function Header() {
           <Link href="/faq">FAQ</Link>
           <Link href="/donate" className="btn">Give</Link>
         </nav>
+        <details className="menu">
+          <summary aria-label="Open menu">Menu</summary>
+          <nav className="menu-panel" aria-label="Main">
+            <Link href="/families">For families</Link>
+            <Link href="/providers">For tutors</Link>
+            <Link href="/about">About</Link>
+            <Link href="/faq">FAQ</Link>
+            <Link href="/donate" className="btn">Give</Link>
+          </nav>
+        </details>
       </div>
     </header>
   );
@@ -53,11 +59,18 @@ export function Footer() {
       <div className="wrap">
         <div className="footer-grid">
           <div>
-            <h4>{org.name}</h4>
+            <Link href="/" className="brand" aria-label={`${org.name} home`}>
+              <LogoMark size={44} />
+              <Wordmark light />
+            </Link>
             <p>{org.tagline}</p>
             <p>
-              {org.address}
-              <br />
+              {!org.address.startsWith("[") && (
+                <>
+                  {org.address}
+                  <br />
+                </>
+              )}
               <a href={`mailto:${org.email}`}>{org.email}</a>
             </p>
           </div>

@@ -1,7 +1,7 @@
 import { FamilyForm } from "@/components/Forms";
 import { org } from "@/lib/config";
 
-export const metadata = { title: `For families — ${org.name}` };
+export const metadata = { title: "For families" };
 
 export default function Families() {
   return (
@@ -9,12 +9,12 @@ export default function Families() {
       <div className="wrap grid-2" style={{ alignItems: "start", gap: 56 }}>
         <div>
           <div className="eyebrow">For families</div>
-          <h1>Tutoring for your child at no cost to you, up to ${org.awardCap.toLocaleString()} a year, paid for by your neighbors.</h1>
+          <h1 className="page-title">Tutoring for your child at no cost to you, up to ${org.awardCap.toLocaleString()} a year, paid for by your neighbors.</h1>
           <p className="lede">
             We give scholarships of up to ${org.awardCap.toLocaleString()} a year for tutoring, reading and math help,
             and special-needs support, while funds last. We pay the tutor directly, so you never pay up front.
           </p>
-          <div className="card" style={{ marginTop: 16 }}>
+          <div className="callout" style={{ margin: "20px 0 28px" }}>
             <strong>Applying is separate from donating.</strong>
             <p className="muted small" style={{ marginBottom: 0 }}>
               Families never have to give anything, and applying is free. The donate page is only for people who want to
