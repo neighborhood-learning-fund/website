@@ -20,7 +20,7 @@ export default function DonatePage() {
             <li>Credit is up to $1,700 per person, or $3,400 for a married couple who each give.</li>
             <li>You receive your acknowledgment and donor number by January 31.</li>
             <li>You claim the credit on IRS Form 8525 with your 2027 return.</li>
-            <li>Gifts can&apos;t be designated for a particular student.</li>
+            <li>Gifts go to the shared scholarship fund. They can&apos;t be designated for a particular student or tutoring provider.</li>
           </ul>
           <p className="small muted">
             Looking for tutoring help for your child? You don&apos;t need to give. <Link href="/families">Apply on the families page</Link>.

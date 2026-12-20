@@ -17,7 +17,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Can I choose which student my gift helps?",
-    a: "No. Federal law bars designating gifts for a particular student, and donors have no role in choosing recipients. That includes your own children.",
+    a: "No. Federal law bars designating gifts for a particular student, and donors have no role in choosing recipients or tutoring providers. That includes your own children: a donor's child can apply like any other family, and giving never affects who gets a scholarship.",
   },
   {
     q: "Is this a government program?",

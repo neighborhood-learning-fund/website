@@ -83,7 +83,7 @@ export function DonateForm({ creditCap }: { creditCap: number }) {
       </label>
       <label className="check">
         <input type="checkbox" checked={noDesig} onChange={(e) => setNoDesig(e.target.checked)} />
-        <span>I understand my gift cannot be designated for a particular student, and gives me nothing in return.</span>
+        <span>I understand my gift goes to the shared scholarship fund, cannot be designated for a particular student or tutoring provider, and gives me nothing in return.</span>
       </label>
 
       <p className="small muted">
