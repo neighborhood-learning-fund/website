@@ -2,7 +2,11 @@ import Link from "next/link";
 import { FamilyForm } from "@/components/Forms";
 import { familyApplicationsOpen, org } from "@/lib/config";
 
-export const metadata = { title: "For families" };
+export const metadata = {
+  title: "For families",
+  description: "Free tutoring scholarships of up to $1,700 a year for NYC K–12 students, public school students first. Join the 2027–28 list. Applying is free.",
+  alternates: { canonical: "/families" },
+};
 
 export default function Families() {
   return (

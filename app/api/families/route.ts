@@ -1,3 +1,4 @@
+import { logSignup } from "@/lib/ab";
 import { supabaseAdmin } from "@/lib/supabase";
 
 export const runtime = "nodejs";
@@ -29,5 +30,6 @@ export async function POST(req: Request) {
     notes: String(b.notes || "").slice(0, 2000) || null,
   });
   if (error) return Response.json({ error: "Could not save. Please email us instead." }, { status: 500 });
+  await logSignup(req, "family_interest");
   return Response.json({ ok: true });
 }

@@ -3,7 +3,11 @@ import { TutorDirectory } from "@/components/TutorDirectory";
 import { familyApplicationsOpen, onlineTutoringAllowed, org } from "@/lib/config";
 import { listApprovedProviders } from "@/lib/providers";
 
-export const metadata = { title: "Find a tutor" };
+export const metadata = {
+  title: "Find a tutor",
+  description: "Approved tutoring providers in all five boroughs that accept Neighborhood Learning Fund scholarships for NYC K–12 students.",
+  alternates: { canonical: "/tutors" },
+};
 export const revalidate = 300;
 
 export default async function Tutors() {

@@ -1,6 +1,10 @@
 import { org, orgStatus } from "@/lib/config";
 
-export const metadata = { title: "About" };
+export const metadata = {
+  title: "About",
+  description: "Neighborhood Learning Fund, Inc. is a New York nonprofit scholarship granting organization that funds tutoring for NYC public school students.",
+  alternates: { canonical: "/about" },
+};
 
 const BOARD = [
   { name: "[Director name]", role: "President" },

@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { HeroArt } from "@/components/HeroArt";
+import { HomeExperiment } from "@/components/HomeExperiment";
 import { org, orgStatus } from "@/lib/config";
+
+export const metadata = { alternates: { canonical: "/" } };
 
 function Icon({ d }: { d: string }) {
   return (
@@ -28,6 +31,7 @@ export default function Home() {
   const approved = orgStatus() === "approved";
   return (
     <>
+      <HomeExperiment />
       <section className="hero">
         <div className="wrap hero-grid">
           <div className="hero-copy">

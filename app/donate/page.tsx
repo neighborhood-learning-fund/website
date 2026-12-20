@@ -2,7 +2,11 @@ import Link from "next/link";
 import { DonateForm, WaitlistForm } from "@/components/Forms";
 import { donationsOpen, org } from "@/lib/config";
 
-export const metadata = { title: "Give" };
+export const metadata = {
+  title: "Give",
+  description: "Give up to $1,700 to fund tutoring for NYC public school students and claim it back as a dollar-for-dollar federal scholarship tax credit (the Education Freedom Tax Credit).",
+  alternates: { canonical: "/donate" },
+};
 
 export default function DonatePage() {
   const open = donationsOpen();

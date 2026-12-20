@@ -4,7 +4,11 @@ import { FamilyForm } from "@/components/Forms";
 import { familyApplicationsOpen, onlineTutoringAllowed, org } from "@/lib/config";
 import { listApprovedProviders } from "@/lib/providers";
 
-export const metadata = { title: "Apply for a tutoring scholarship" };
+export const metadata = {
+  title: "Apply for a tutoring scholarship",
+  description: "Apply for a tutoring scholarship of up to $1,700 for your NYC K–12 student and choose an approved tutoring provider.",
+  alternates: { canonical: "/families/apply" },
+};
 export const dynamic = "force-dynamic";
 
 export default async function Apply({ searchParams }: { searchParams: Promise<{ provider?: string }> }) {

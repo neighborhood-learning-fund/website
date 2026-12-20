@@ -1,8 +1,16 @@
 import { org } from "@/lib/config";
 
-export const metadata = { title: "FAQ" };
+export const metadata = {
+  title: "FAQ",
+  description: "How the federal scholarship tax credit (Section 25F, the Education Freedom Tax Credit) works in New York: who can give, how to claim it, who qualifies, and how tutoring scholarships are awarded.",
+  alternates: { canonical: "/faq" },
+};
 
 const FAQ: { q: string; a: string }[] = [
+  {
+    q: "What is this tax credit called?",
+    a: "It goes by several names: the Federal Scholarship Tax Credit, the Education Freedom Tax Credit, and Section 25F of the Internal Revenue Code. It starts January 1, 2027. New York opted in, so New Yorkers and anyone else in the country can claim it by giving to an approved New York scholarship organization like us.",
+  },
   {
     q: "Does my gift really cost me nothing?",
     a: "If you owe at least $1,700 in federal income tax, a $1,700 gift reduces your federal tax by $1,700 through the Federal Scholarship Tax Credit. The credit is nonrefundable: it can lower your tax to zero but won't create a refund beyond what you owe. Unused credit can carry forward up to five years. Please check with your tax advisor.",
@@ -65,9 +73,16 @@ const FAQ: { q: string; a: string }[] = [
   },
 ];
 
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+};
+
 export default function Faq() {
   return (
     <section className="section">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd).replace(/</g, "\\u003c") }} />
       <div className="wrap narrow">
         <div className="eyebrow">FAQ</div>
         <h1>Frequently asked questions</h1>

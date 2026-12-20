@@ -2,7 +2,11 @@ import Link from "next/link";
 import { ProviderForm } from "@/components/Forms";
 import { onlineTutoringAllowed } from "@/lib/config";
 
-export const metadata = { title: "Provider application" };
+export const metadata = {
+  title: "Provider application",
+  description: "Apply to become an approved Neighborhood Learning Fund tutoring provider in New York City.",
+  alternates: { canonical: "/providers/apply" },
+};
 
 export default function ProviderApply() {
   return (

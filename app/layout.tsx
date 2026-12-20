@@ -11,7 +11,8 @@ const description = `${headline} ${org.pitch} A New York nonprofit funding tutor
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
-  title: { default: `${org.name} | ${headline}`, template: `%s | ${org.name}` },
+  title: { default: `NYC Tutoring Scholarships & $1,700 Tax Credit | ${org.name}`, template: `%s | ${org.name}` },
+  ...(process.env.GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } } : {}),
   description,
   openGraph: {
     title: headline,
@@ -23,12 +24,35 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: headline, description },
 };
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NGO",
+      "@id": `${siteUrl()}/#org`,
+      name: org.legalName,
+      alternateName: org.name,
+      url: siteUrl(),
+      logo: `${siteUrl()}/logo-512.png`,
+      email: org.email,
+      description: "A New York nonprofit scholarship granting organization that turns the $1,700 federal scholarship tax credit into tutoring scholarships for NYC public school students.",
+      areaServed: { "@type": "City", name: "New York City" },
+      knowsAbout: ["Federal Scholarship Tax Credit", "Education Freedom Tax Credit", "Section 25F", "Tutoring scholarships"],
+    },
+    { "@type": "WebSite", "@id": `${siteUrl()}/#site`, url: siteUrl(), name: org.name, publisher: { "@id": `${siteUrl()}/#org` } },
+  ],
+};
+
 export const viewport: Viewport = { themeColor: "#38b6ff" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+        />
         <a href="#main" className="skip">Skip to content</a>
         <div className="rainbow" aria-hidden="true" />
         <StatusBanner />

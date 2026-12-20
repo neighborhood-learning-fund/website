@@ -1,3 +1,4 @@
+import { logSignup } from "@/lib/ab";
 import { familyApplicationsOpen } from "@/lib/config";
 import { BOROUGHS, INCOME_BANDS, SUBJECTS } from "@/lib/programs";
 import { approvedProviderIds } from "@/lib/providers";
@@ -81,5 +82,6 @@ export async function POST(req: Request) {
     attests_true: true,
   });
   if (error) return Response.json({ error: "Could not save. Please email us instead." }, { status: 500 });
+  await logSignup(req, "family_application");
   return Response.json({ ok: true });
 }

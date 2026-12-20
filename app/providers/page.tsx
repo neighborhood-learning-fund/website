@@ -2,7 +2,11 @@ import Link from "next/link";
 import { onlineTutoringAllowed, org } from "@/lib/config";
 import { RATE_CAPS } from "@/lib/programs";
 
-export const metadata = { title: "For tutors and programs" };
+export const metadata = {
+  title: "For tutors and programs",
+  description: "NYC tutoring companies, nonprofits and after-school programs: get paid directly for students with Neighborhood Learning Fund scholarships.",
+  alternates: { canonical: "/providers" },
+};
 
 export default function Providers() {
   const online = onlineTutoringAllowed();

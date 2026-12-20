@@ -1,3 +1,4 @@
+import { logSignup } from "@/lib/ab";
 import { onlineTutoringAllowed } from "@/lib/config";
 import { BOROUGHS, GRADE_BANDS, SUBJECTS, formatsFor } from "@/lib/programs";
 import { supabaseAdmin } from "@/lib/supabase";
@@ -60,5 +61,6 @@ export async function POST(req: Request) {
     accepts_terms: true,
   });
   if (error) return Response.json({ error: "Could not save. Please email us instead." }, { status: 500 });
+  await logSignup(req, "provider_application");
   return Response.json({ ok: true });
 }

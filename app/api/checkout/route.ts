@@ -1,3 +1,4 @@
+import { logSignup } from "@/lib/ab";
 import Stripe from "stripe";
 import { donationsOpen, org, siteUrl } from "@/lib/config";
 
@@ -76,5 +77,6 @@ export async function POST(req: Request) {
     cancel_url: `${siteUrl()}/donate`,
   });
 
+  await logSignup(req, "checkout_started");
   return Response.json({ url: session.url });
 }

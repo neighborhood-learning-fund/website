@@ -1,3 +1,4 @@
+import { logSignup } from "@/lib/ab";
 import { supabaseAdmin } from "@/lib/supabase";
 
 export const runtime = "nodejs";
@@ -12,5 +13,6 @@ export async function POST(req: Request) {
   }
   const { error } = await supabaseAdmin().from("waitlist").upsert({ email }, { onConflict: "email" });
   if (error) return Response.json({ error: "Could not save. Please try again." }, { status: 500 });
+  await logSignup(req, "donor_waitlist");
   return Response.json({ ok: true });
 }
