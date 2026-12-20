@@ -53,7 +53,6 @@ export default function Home() {
               <div className="credit-row"><span>You give in 2027</span><strong>$1,700</strong></div>
               <div className="credit-row"><span>Federal tax credit on your 2027 return</span><strong>−$1,700</strong></div>
               <div className="credit-total"><span>Your net cost, if you owe at least $1,700 in federal income tax</span><strong>$0</strong></div>
-              <div className="credit-kid">= ~1 NYC kid&apos;s year of tutoring</div>
             </aside>
           </div>
         </div>
