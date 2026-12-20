@@ -41,7 +41,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "How much is each scholarship?",
-    a: "Up to $2,000 per student per school year. The board sets the amount each spring based on what has been raised. We give full awards to as many students as funds allow rather than splitting small amounts across everyone, and at least 90 percent of what we raise goes to scholarships.",
+    a: "Up to $1,700 per student per school year, the same as the most one person can give for the tax credit, so one full gift funds about one student's year of tutoring. The board sets the amount each spring based on what has been raised. We give full awards to as many students as funds allow rather than splitting small amounts across everyone, and at least 90 percent of what we raise goes to scholarships.",
   },
   {
     q: "Can I appeal a decision?",

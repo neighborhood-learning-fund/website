@@ -12,7 +12,7 @@ export const org = {
   headlineHighlight: "into tutoring for NYC kids.",
   pitch: "Give up to $1,700 and claim it back dollar for dollar as a federal tax credit.",
   creditCap: 1700,
-  awardCap: 2000,
+  awardCap: 1700,
 };
 
 // "pending"  = applied to New York's 2027 SGO list; donations closed, waitlist open.

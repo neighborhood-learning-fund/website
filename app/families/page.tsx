@@ -39,7 +39,7 @@ export default function Families() {
                 <li>We send a secure link to confirm your income, then pay the provider directly.</li>
               </ol>
             </details>
-            <details>
+            <details open>
               <summary>How awards are decided</summary>
               <p>
                 Our board&apos;s Scholarship Committee decides, never a tutoring provider, and never based on donations. If
