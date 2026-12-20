@@ -28,22 +28,42 @@ export default function Home() {
           <div className="hero-copy">
             <div className="eyebrow">A New York nonprofit for public school students</div>
             <h1>
-              Tutoring for every kid on the block, <span className="hl">funded by the neighbors.</span>
+              Your taxes can pay for <span className="hl">a kid&apos;s tutor.</span>
             </h1>
             <p className="lede">
-              {org.name} pays for tutoring, reading and math help, and special-needs support for New York students.
-              Your gift can come back to you as a federal tax credit.
+              Give up to $1,700 to fund tutoring for New York students, then claim it back dollar for dollar as a federal
+              tax credit. Same taxes, and a kid on your block gets help in reading or math.
             </p>
             <div className="btn-row">
               <Link href="/donate" className="btn">{approved ? "Give $1,700" : "Get notified when giving opens"}</Link>
               <Link href="/families" className="btn secondary">Get tutoring for my child</Link>
             </div>
           </div>
-          <HeroArt />
+          <div className="hero-side">
+            <HeroArt />
+            <aside className="credit-card hero-card" aria-label="How the tax credit works">
+              <div className="eyebrow">How a $1,700 gift works</div>
+              <div className="credit-row"><span>You give in 2027</span><strong>$1,700</strong></div>
+              <div className="credit-row"><span>Federal tax credit on your 2027 return</span><strong>−$1,700</strong></div>
+              <div className="credit-total"><span>Your net cost, if you owe at least $1,700 in federal income tax</span><strong>$0</strong></div>
+            </aside>
+          </div>
         </div>
       </section>
 
-      <section className="section">
+      <section className="section steps-band">
+        <div className="wrap">
+          <div className="eyebrow">Three steps</div>
+          <h2>Your federal taxes, turned into a tutor.</h2>
+          <div className="grid-3" style={{ marginTop: 32 }}>
+            <div className="card top-red"><div className="step-num c-red">1</div><h3>You give</h3><p className="muted">Up to $1,700 by bank transfer or card. Married couples can each give, up to $3,400 together.</p></div>
+            <div className="card top-yellow"><div className="step-num c-yellow">2</div><h3>A student gets a tutor</h3><p className="muted">Families choose an approved tutor. We pay the tutor directly, so families never front the money.</p></div>
+            <div className="card top-green"><div className="step-num c-green">3</div><h3>You claim the credit</h3><p className="muted">By January 31 we send your acknowledgment and donor number. You claim it on IRS Form 8525 when you file.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section alt">
         <div className="wrap">
           <div className="center">
             <div className="eyebrow">Three ways in</div>
@@ -70,35 +90,6 @@ export default function Home() {
               <div className="btn-row"><Link href="/providers" className="btn secondary">Become a provider</Link></div>
             </div>
           </div>
-        </div>
-      </section>
-
-      <section className="section alt">
-        <div className="wrap grid-2" style={{ alignItems: "center", gap: 56 }}>
-          <div>
-            <div className="eyebrow">How a gift works</div>
-            <h2>Your federal taxes, turned into a tutor.</h2>
-            <div style={{ display: "grid", gap: 22, marginTop: 28 }}>
-              <div style={{ display: "flex", gap: 16 }}>
-                <div className="step-num c-red">1</div>
-                <div><h3>You give</h3><p className="muted">Up to $1,700 by bank transfer or card. Married couples can each give, up to $3,400 together.</p></div>
-              </div>
-              <div style={{ display: "flex", gap: 16 }}>
-                <div className="step-num c-yellow">2</div>
-                <div><h3>A student gets a tutor</h3><p className="muted">Families choose an approved tutor. We pay the tutor directly, so families never front the money.</p></div>
-              </div>
-              <div style={{ display: "flex", gap: 16 }}>
-                <div className="step-num c-green">3</div>
-                <div><h3>You claim the credit</h3><p className="muted">By January 31 we send your acknowledgment and donor number. You claim it on IRS Form 8525 when you file.</p></div>
-              </div>
-            </div>
-          </div>
-          <aside className="credit-card" aria-label="How the tax credit works">
-            <div className="eyebrow">A $1,700 gift, by the numbers</div>
-            <div className="credit-row"><span>You give in 2027</span><strong>$1,700</strong></div>
-            <div className="credit-row"><span>Federal tax credit on your 2027 return</span><strong>−$1,700</strong></div>
-            <div className="credit-total"><span>Your net cost, if you owe at least $1,700 in federal income tax</span><strong>$0</strong></div>
-          </aside>
         </div>
       </section>
 

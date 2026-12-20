@@ -94,9 +94,13 @@ li { margin-bottom: 0.4em; }
 @media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:hover { transform: none; } }
 
 /* Hero */
-.hero { padding: 72px 0 0; background: linear-gradient(180deg, var(--sky-tint) 0%, #ffffff 100%); overflow: hidden; }
-.hero-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: end; }
-.hero-copy { padding-bottom: 72px; }
+.hero { padding: 64px 0 72px; background: linear-gradient(180deg, var(--sky-tint) 0%, #ffffff 100%); overflow: hidden; }
+.hero-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
+.hero-copy { padding-bottom: 0; }
+.hero-side { position: relative; }
+.hero-side .hero-art { max-width: 400px; margin: 0 auto -36px; position: relative; z-index: 0; }
+.hero-card { position: relative; z-index: 1; }
+.steps-band { padding-top: 72px; }
 .hero-art { width: 100%; height: auto; display: block; }
 .hero h1 .hl { background: linear-gradient(transparent 62%, var(--yellow) 62%); padding: 0 4px; }
 @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } .hero-copy { padding-bottom: 8px; } }
