@@ -27,6 +27,12 @@ export function donationsOpen(): boolean {
   return orgStatus() === "approved" && process.env.DONATIONS_OPEN === "true";
 }
 
+// Family applications (with provider choice) open in spring 2027: set FAMILY_APPLICATIONS_OPEN=true in Vercel.
+// Until then /families/apply shows the interest list instead.
+export function familyApplicationsOpen(): boolean {
+  return process.env.FAMILY_APPLICATIONS_OPEN === "true";
+}
+
 export function siteUrl(): string {
   return (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
 }

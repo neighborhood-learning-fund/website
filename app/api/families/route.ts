@@ -13,7 +13,7 @@ export async function POST(req: Request) {
   const county = String(b.county || "").trim();
   const children = Number(b.children);
   if (!parent || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || !county || !(children >= 1 && children <= 12)) {
-    return Response.json({ error: "Please fill in your name, email, county and number of children." }, { status: 400 });
+    return Response.json({ error: "Please fill in your name, email, borough and number of children." }, { status: 400 });
   }
 
   const { error } = await supabaseAdmin().from("family_interest").insert({

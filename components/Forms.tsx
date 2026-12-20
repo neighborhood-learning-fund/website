@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { BOROUGHS, FORMATS, GRADE_BANDS, RATE_CAPS, SUBJECTS } from "@/lib/programs";
 
 async function post(url: string, body: unknown): Promise<{ ok: boolean; data: any }> {
   const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
@@ -166,7 +167,14 @@ export function FamilyForm() {
       </div>
       <div className="row-2">
         <div className="field"><label htmlFor="ph">Phone (optional)</label><input id="ph" value={f.phone} onChange={set("phone")} /></div>
-        <div className="field"><label htmlFor="co">County</label><input id="co" required placeholder="e.g. Kings, Queens, Erie" value={f.county} onChange={set("county")} /></div>
+        <div className="field">
+          <label htmlFor="co">Borough</label>
+          <select id="co" required value={f.county} onChange={set("county")}>
+            <option value="">Choose…</option>
+            {BOROUGHS.map((b) => <option key={b}>{b}</option>)}
+            <option>Outside New York City</option>
+          </select>
+        </div>
       </div>
       <div className="row-2">
         <div className="field">
@@ -210,44 +218,104 @@ export function FamilyForm() {
 
 /* ---------- Providers ---------- */
 
+
+function Chips({ items, value, onChange }: { items: readonly string[]; value: string[]; onChange: (v: string[]) => void }) {
+  return (
+    <div className="chips">
+      {items.map((s) => (
+        <label key={s} className="chip">
+          <input type="checkbox" checked={value.includes(s)}
+            onChange={(e) => onChange(e.target.checked ? [...value, s] : value.filter((x) => x !== s))} />
+          {s}
+        </label>
+      ))}
+    </div>
+  );
+}
+
 export function ProviderForm() {
-  const [f, setF] = useState({ businessName: "", contactName: "", email: "", website: "", services: "", counties: "" });
-  const [attests, setAttests] = useState(false);
+  const [f, setF] = useState({
+    businessName: "", contactName: "", email: "", phone: "", website: "", address: "", services: "", languages: "English",
+    tutorCount: "", tutorQualifications: "", rateOneOnOne: "", rateGroup: "",
+  });
+  const [boroughs, setBoroughs] = useState<string[]>([]);
+  const [subjects, setSubjects] = useState<string[]>([]);
+  const [grades, setGrades] = useState<string[]>([]);
+  const [formats, setFormats] = useState<string[]>([]);
+  const [checks, setChecks] = useState({ screening: false, insurance: false, outsideHome: false, terms: false });
   const [state, setState] = useState<"idle" | "busy" | "done">("idle");
   const [err, setErr] = useState("");
   const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     setF({ ...f, [k]: e.target.value });
+  const tick = (k: keyof typeof checks) => (e: React.ChangeEvent<HTMLInputElement>) => setChecks({ ...checks, [k]: e.target.checked });
+  const allChecked = Object.values(checks).every(Boolean);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setState("busy");
     setErr("");
-    const { ok, data } = await post("/api/providers", { ...f, attestsScreening: attests });
+    const { ok, data } = await post("/api/providers", {
+      ...f, boroughs, subjects, grades, formats,
+      attestsScreening: checks.screening, hasInsurance: checks.insurance, sessionsOutsideHome: checks.outsideHome, acceptsTerms: checks.terms,
+    });
     if (ok) setState("done");
     else { setErr(data.error || "Please try again."); setState("idle"); }
   }
 
   if (state === "done") {
-    return <div className="success">Thanks. We&apos;ll follow up with our provider approval form.</div>;
+    return (
+      <div className="success">
+        <strong>Application received.</strong> We review within two weeks. If you&apos;re a fit, we&apos;ll send the provider
+        agreement for e-signature and ask for your W-9, insurance certificate and tutor roster.
+      </div>
+    );
   }
   return (
     <form className="form" onSubmit={submit}>
+      <h3 className="form-step">1. Your organization</h3>
       <div className="row-2">
         <div className="field"><label htmlFor="bn">Business or organization name</label><input id="bn" required value={f.businessName} onChange={set("businessName")} /></div>
         <div className="field"><label htmlFor="cn">Contact name</label><input id="cn" required value={f.contactName} onChange={set("contactName")} /></div>
       </div>
       <div className="row-2">
         <div className="field"><label htmlFor="pe">Email</label><input id="pe" type="email" required value={f.email} onChange={set("email")} /></div>
-        <div className="field"><label htmlFor="ws">Website</label><input id="ws" value={f.website} onChange={set("website")} /></div>
+        <div className="field"><label htmlFor="pp">Phone</label><input id="pp" value={f.phone} onChange={set("phone")} /></div>
       </div>
-      <div className="field"><label htmlFor="sv">Services, subjects and grades</label><textarea id="sv" rows={3} value={f.services} onChange={set("services")} /></div>
-      <div className="field"><label htmlFor="cs">Counties served, or online</label><input id="cs" value={f.counties} onChange={set("counties")} /></div>
-      <label className="check">
-        <input type="checkbox" checked={attests} onChange={(e) => setAttests(e.target.checked)} />
-        <span>We comply with the background-check and child-safety laws that apply to us and screen everyone who works with students.</span>
-      </label>
+      <div className="row-2">
+        <div className="field"><label htmlFor="ws">Website</label><input id="ws" value={f.website} onChange={set("website")} /></div>
+        <div className="field"><label htmlFor="pa">Where sessions happen (address)</label><input id="pa" required value={f.address} onChange={set("address")} /></div>
+      </div>
+      <div className="field"><span className="legend">Boroughs you serve</span><Chips items={BOROUGHS} value={boroughs} onChange={setBoroughs} /></div>
+
+      <h3 className="form-step">2. Your tutoring</h3>
+      <div className="field"><span className="legend">Subjects</span><Chips items={SUBJECTS} value={subjects} onChange={setSubjects} /></div>
+      <div className="field"><span className="legend">Grades</span><Chips items={GRADE_BANDS} value={grades} onChange={setGrades} /></div>
+      <div className="field"><span className="legend">Format</span><Chips items={FORMATS} value={formats} onChange={setFormats} /></div>
+      <div className="field"><label htmlFor="sv">Describe your program for families (1–3 sentences)</label><textarea id="sv" rows={3} required value={f.services} onChange={set("services")} /></div>
+      <div className="row-2">
+        <div className="field"><label htmlFor="lg">Languages tutors speak</label><input id="lg" value={f.languages} onChange={set("languages")} /></div>
+        <div className="field"><label htmlFor="tc">Number of tutors</label><input id="tc" inputMode="numeric" value={f.tutorCount} onChange={set("tutorCount")} /></div>
+      </div>
+      <div className="field">
+        <label htmlFor="tq">Tutor qualifications</label>
+        <textarea id="tq" rows={3} required placeholder="e.g. 4 NYS-certified teachers; 2 former NYC teachers; 1 engineer tutoring math" value={f.tutorQualifications} onChange={set("tutorQualifications")} />
+        <span className="small muted">Federal rules: each tutor is a licensed teacher, a current or former teacher at an accredited school, or a subject-matter expert, and is not related to the student.</span>
+      </div>
+
+      <h3 className="form-step">3. Rates</h3>
+      <div className="row-2">
+        <div className="field"><label htmlFor="r1">Your private-pay rate, one-on-one ($/hour)</label><input id="r1" inputMode="decimal" value={f.rateOneOnOne} onChange={set("rateOneOnOne")} /></div>
+        <div className="field"><label htmlFor="r2">Your private-pay rate, small group ($/student/hour)</label><input id="r2" inputMode="decimal" value={f.rateGroup} onChange={set("rateGroup")} /></div>
+      </div>
+      <p className="small muted">We pay your normal rate up to ${RATE_CAPS.oneOnOne}/hour one-on-one and ${RATE_CAPS.groupPerStudent} per student per hour in groups, and you don&apos;t bill families for covered hours.</p>
+
+      <h3 className="form-step">4. Confirm</h3>
+      <label className="check"><input type="checkbox" checked={checks.screening} onChange={tick("screening")} /><span>Every tutor passes a criminal background check and sex-offender registry check before working with students.</span></label>
+      <label className="check"><input type="checkbox" checked={checks.insurance} onChange={tick("insurance")} /><span>We carry general liability insurance of at least $1 million per occurrence, or will before our first session.</span></label>
+      <label className="check"><input type="checkbox" checked={checks.outsideHome} onChange={tick("outsideHome")} /><span>Sessions happen outside the student&apos;s home: at our center, a school, a library or another community space.</span></label>
+      <label className="check"><input type="checkbox" checked={checks.terms} onChange={tick("terms")} /><span>We&apos;ll invoice the Fund monthly with attendance, and we never give anything to donors.</span></label>
       {err && <p className="error" role="alert">{err}</p>}
-      <button className="btn" disabled={state === "busy" || !attests}>Apply to become a provider</button>
+      <button className="btn" disabled={state === "busy" || !allChecked}>{state === "busy" ? "Sending…" : "Submit application"}</button>
     </form>
   );
 }

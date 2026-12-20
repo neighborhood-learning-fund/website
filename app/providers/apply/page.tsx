@@ -1,0 +1,21 @@
+import Link from "next/link";
+import { ProviderForm } from "@/components/Forms";
+
+export const metadata = { title: "Provider application" };
+
+export default function ProviderApply() {
+  return (
+    <section className="section">
+      <div className="wrap narrow">
+        <div className="eyebrow">Provider application</div>
+        <h1 className="page-title">Apply to become an approved provider.</h1>
+        <p className="lede">
+          About 10 minutes. We review every application within two weeks. <Link href="/providers">What we ask of providers</Link>
+        </p>
+        <div className="card" style={{ marginTop: 24 }}>
+          <ProviderForm />
+        </div>
+      </div>
+    </section>
+  );
+}

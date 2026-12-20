@@ -1,0 +1,37 @@
+// Shared lists used by the provider directory and the application forms.
+// Safe to import in client components (no server code here).
+
+export const BOROUGHS = ["Bronx", "Brooklyn", "Manhattan", "Queens", "Staten Island"] as const;
+export const SUBJECTS = ["Math", "Reading", "Writing", "Science", "Test prep", "Homework help", "Special needs support"] as const;
+export const GRADE_BANDS = ["K–2", "3–5", "6–8", "9–12"] as const;
+export const FORMATS = ["One-on-one", "Small group"] as const;
+
+// Board-set rate caps for 2027. Keep in sync with the provider standards doc and the providers table checks.
+export const RATE_CAPS = { oneOnOne: 90, groupPerStudent: 45 } as const;
+
+// Household income bands shown to families. The ceiling is 300% of area median income;
+// exact limits are checked during verification, not on the website.
+export const INCOME_BANDS = [
+  "Under $50,000",
+  "$50,000 – $100,000",
+  "$100,000 – $150,000",
+  "$150,000 – $250,000",
+  "Over $250,000",
+] as const;
+
+export type Provider = {
+  id: number;
+  slug: string;
+  name: string;
+  description: string | null;
+  borough: string;
+  neighborhood: string | null;
+  address: string | null;
+  website: string | null;
+  phone: string | null;
+  subjects: string[];
+  grades: string[];
+  formats: string[];
+  languages: string | null;
+  accepting_students: boolean;
+};

@@ -1,32 +1,70 @@
-import { ProviderForm } from "@/components/Forms";
+import Link from "next/link";
 import { org } from "@/lib/config";
+import { RATE_CAPS } from "@/lib/programs";
 
 export const metadata = { title: "For tutors and programs" };
 
 export default function Providers() {
   return (
-    <section className="section">
-      <div className="wrap grid-2" style={{ alignItems: "start", gap: 56 }}>
-        <div>
-          <div className="eyebrow">For tutors and programs</div>
-          <h1 className="page-title">Get paid directly to tutor New York students.</h1>
-          <p className="lede">
-            We approve established tutoring companies, nonprofits and after-school academic programs. Families choose
-            from approved providers, and we pay you against itemized invoices.
-          </p>
-          <h3>What we ask of providers</h3>
-          <ul className="muted">
-            <li>You&apos;re an established business or nonprofit offering academic tutoring or educational services.</li>
-            <li>You comply with the background-check and child-safety laws that apply to you, and screen everyone who works with students.</li>
-            <li>You invoice us directly with student, dates, hours and service, and don&apos;t bill families for covered amounts.</li>
-            <li>You keep service records for seven years.</li>
-          </ul>
+    <>
+      <section className="section">
+        <div className="wrap grid-2" style={{ alignItems: "start", gap: 56 }}>
+          <div>
+            <div className="eyebrow">For tutors and programs</div>
+            <h1 className="page-title">Get paid directly to tutor New York City students.</h1>
+            <p className="lede">
+              We award scholarships of up to ${org.awardCap.toLocaleString()} per student per year, and families choose
+              from our approved providers. You bill us at your normal rate, and we pay by direct deposit within 15 days.
+            </p>
+            <div className="btn-row">
+              <Link href="/providers/apply" className="btn">Apply to become a provider</Link>
+              <Link href="/tutors" className="btn secondary">See approved providers</Link>
+            </div>
+            <p className="small muted" style={{ marginTop: 16 }}>No fee to join. The application takes about 10 minutes.</p>
+          </div>
+          <div className="card">
+            <h3>How it works</h3>
+            <ol className="muted">
+              <li>Apply here. We review within two weeks.</li>
+              <li>Sign our provider agreement and send a W-9, insurance certificate and tutor roster.</li>
+              <li>You&apos;re listed on our provider directory, where families choose.</li>
+              <li>We send you an authorization for each student: hours, rate and dollar cap.</li>
+              <li>You tutor, then invoice us monthly with attendance. We pay by ACH within 15 days.</li>
+            </ol>
+          </div>
         </div>
-        <div className="card">
-          <h3>Apply to become a provider</h3>
-          <ProviderForm />
+      </section>
+
+      <section className="section alt">
+        <div className="wrap">
+          <h2>What we ask of providers</h2>
+          <div className="grid-3" style={{ marginTop: 24 }}>
+            <div className="card">
+              <h3>Qualified tutors</h3>
+              <p className="muted small">
+                Federal rules say each tutor must be a licensed teacher, a current or former teacher at an accredited
+                school, or a subject-matter expert, and not related to the student. Every tutor passes a criminal
+                background check and sex-offender registry check.
+              </p>
+            </div>
+            <div className="card">
+              <h3>Outside the home</h3>
+              <p className="muted small">
+                Sessions happen at your center, a school, a library or another community space in the five boroughs.
+                You carry general liability insurance of at least $1 million per occurrence.
+              </p>
+            </div>
+            <div className="card">
+              <h3>Fair rates, clean billing</h3>
+              <p className="muted small">
+                We pay your private-pay rate, up to ${RATE_CAPS.oneOnOne}/hour one-on-one and $
+                {RATE_CAPS.groupPerStudent} per student per hour in groups. You don&apos;t bill families for covered
+                hours, and you never give anything to donors.
+              </p>
+            </div>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

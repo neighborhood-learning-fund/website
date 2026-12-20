@@ -1,5 +1,6 @@
+import Link from "next/link";
 import { FamilyForm } from "@/components/Forms";
-import { org } from "@/lib/config";
+import { familyApplicationsOpen, org } from "@/lib/config";
 
 export const metadata = { title: "For families" };
 
@@ -23,25 +24,36 @@ export default function Families() {
           </div>
           <h3>Who qualifies</h3>
           <ul className="muted">
-            <li>Students in kindergarten through grade 12 who live in New York.</li>
+            <li>Students in kindergarten through grade 12 who live in New York City.</li>
             <li>Household income under the federal limit for your county and family size, which is about three times the area&apos;s median income. Many families qualify.</li>
             <li>Public school students come first. Students at other schools can also apply.</li>
           </ul>
           <h3>What happens next</h3>
           <ol className="muted">
             <li>Join the interest list. It takes two minutes.</li>
-            <li>When applications open in spring 2027, we send a secure link to confirm your income.</li>
-            <li>You pick an approved tutor, and we pay them directly.</li>
+            <li>When applications open in spring 2027, you apply and pick an <Link href="/tutors">approved tutoring provider</Link> near you.</li>
+            <li>We send a secure link to confirm your income, then pay the provider directly.</li>
           </ol>
           <p className="small muted">
             Students who got a scholarship last year, and their brothers and sisters, get priority the next year, as
             federal law requires.
           </p>
         </div>
-        <div className="card">
-          <h3>Join the 2027–28 interest list</h3>
-          <FamilyForm />
-        </div>
+        {familyApplicationsOpen() ? (
+          <div className="card">
+            <h3>Applications are open</h3>
+            <p className="muted">About 10 minutes. You&apos;ll choose a tutoring provider as part of the application.</p>
+            <div className="btn-row">
+              <Link href="/families/apply" className="btn">Apply now</Link>
+              <Link href="/tutors" className="btn secondary">Browse providers</Link>
+            </div>
+          </div>
+        ) : (
+          <div className="card">
+            <h3>Join the 2027–28 interest list</h3>
+            <FamilyForm />
+          </div>
+        )}
       </div>
     </section>
   );

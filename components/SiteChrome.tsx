@@ -33,6 +33,7 @@ export function Header() {
         </Link>
         <nav className="nav" aria-label="Main">
           <Link href="/families">For families</Link>
+          <Link href="/tutors">Find a tutor</Link>
           <Link href="/providers">For tutors</Link>
           <Link href="/about">About</Link>
           <Link href="/faq">FAQ</Link>
@@ -42,6 +43,7 @@ export function Header() {
           <summary aria-label="Open menu">Menu</summary>
           <nav className="menu-panel" aria-label="Main">
             <Link href="/families">For families</Link>
+            <Link href="/tutors">Find a tutor</Link>
             <Link href="/providers">For tutors</Link>
             <Link href="/about">About</Link>
             <Link href="/faq">FAQ</Link>
@@ -79,6 +81,7 @@ export function Footer() {
             <ul>
               <li><Link href="/donate">Give</Link></li>
               <li><Link href="/families">Apply for tutoring</Link></li>
+              <li><Link href="/tutors">Find a tutor</Link></li>
               <li><Link href="/providers">Become a provider</Link></li>
             </ul>
           </div>
