@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { LogoMark, Wordmark } from "./Logo";
-import { nyDisclosure, org, orgStatus, socials } from "@/lib/config";
+import { nyDisclosure, org, orgStatus, socials, statusText } from "@/lib/config";
 
 export function StatusBanner() {
   if (orgStatus() === "approved") {
@@ -16,8 +16,7 @@ export function StatusBanner() {
   return (
     <div className="banner">
       <div className="wrap">
-        We have applied to join New York&apos;s 2027 list of approved scholarship granting organizations. Donations
-        open once the state publishes its list. <Link href="/donate">Get notified</Link>
+        {statusText().listLine} Donations open once the state publishes its list. <Link href="/donate">Get notified</Link>
       </div>
     </div>
   );
@@ -108,8 +107,8 @@ export function Footer() {
         </div>
         <div className="legal">
           <p>
-            {org.legalName} is an independent New York not-for-profit corporation. It is not a government agency.
-            EIN {org.ein}. 501(c)(3) status {orgStatus() === "approved" ? "recognized by the IRS" : "applied for"}.
+            {org.legalName} {statusText().corp}. It is not a government agency.
+            EIN {org.ein}. 501(c)(3) status: {statusText().exempt}.
           </p>
           <p>{nyDisclosure}</p>
           <p className="legal-links">

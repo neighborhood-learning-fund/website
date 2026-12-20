@@ -1,4 +1,4 @@
-import { org, orgStatus } from "@/lib/config";
+import { org, statusText } from "@/lib/config";
 
 export const metadata = {
   title: "About",
@@ -64,9 +64,9 @@ export default function About() {
               <br />
               EIN {org.ein}
               <br />
-              501(c)(3): {orgStatus() === "approved" ? "recognized by the IRS" : "application filed"}
+              501(c)(3): {statusText().aboutExempt}
               <br />
-              New York SGO list: {orgStatus() === "approved" ? "approved for 2027" : "application filed for 2027"}
+              New York SGO list: {statusText().aboutList}
             </p>
             <p className="muted small">Annual reports and Form 990 will be posted here after our first year.</p>
           </div>

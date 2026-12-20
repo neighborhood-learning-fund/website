@@ -24,12 +24,36 @@ export const socials: { name: string; url: string }[] = [
   { name: "X", url: "https://x.com/NbhdLearnFund" },
 ];
 
-// "pending"  = applied to New York's 2027 SGO list; donations closed, waitlist open.
+// "applying" = incorporation, 501(c)(3) and NY SGO applications still being filed; donations closed, waitlist open.
+// "pending"  = all of those applications submitted; waiting on IRS and New York; donations closed, waitlist open.
 // "approved" = on New York's published list; donations open.
-export type OrgStatus = "pending" | "approved";
+export type OrgStatus = "applying" | "pending" | "approved";
+
+// SWITCH BACK: change "applying" to "pending" once the 501(c)(3) (Form 1023) and NY SGO applications are submitted.
+const BASE_STATUS: OrgStatus = "applying";
 
 export function orgStatus(): OrgStatus {
-  return process.env.NEXT_PUBLIC_ORG_STATUS === "approved" ? "approved" : "pending";
+  return process.env.NEXT_PUBLIC_ORG_STATUS === "approved" ? "approved" : BASE_STATUS;
+}
+
+// Public wording for each status, used in the banner, footer, About and Donate pages.
+export function statusText() {
+  const s = orgStatus();
+  return {
+    listLine:
+      s === "approved"
+        ? "We're on New York's 2027 list of approved scholarship granting organizations."
+        : s === "pending"
+          ? "We have applied to join New York's 2027 list of approved scholarship granting organizations."
+          : "We're applying to join New York's 2027 list of approved scholarship granting organizations.",
+    corp:
+      s === "applying"
+        ? "is being organized as an independent New York not-for-profit corporation"
+        : "is an independent New York not-for-profit corporation",
+    exempt: s === "approved" ? "recognized by the IRS" : s === "pending" ? "applied for" : "application in progress",
+    aboutExempt: s === "approved" ? "recognized by the IRS" : s === "pending" ? "application filed" : "applying",
+    aboutList: s === "approved" ? "approved for 2027" : s === "pending" ? "application filed for 2027" : "applying for 2027",
+  };
 }
 
 export function donationsOpen(): boolean {

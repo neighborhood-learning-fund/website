@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { DonateForm, WaitlistForm } from "@/components/Forms";
-import { donationsOpen, org } from "@/lib/config";
+import { donationsOpen, org, statusText } from "@/lib/config";
 
 export const metadata = {
   title: "Give",
@@ -41,7 +41,7 @@ export default function DonatePage() {
             <>
               <h3>Donations open soon</h3>
               <p className="muted">
-                We&apos;ve applied to join New York&apos;s 2027 list of approved scholarship granting organizations.
+                {statusText().listLine}
                 Gifts only qualify for the credit once we&apos;re on the published list, expected by February 15,
                 2027. Leave your email and we&apos;ll let you know the day giving opens.
               </p>
