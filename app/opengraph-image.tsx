@@ -14,9 +14,9 @@ export default function OG() {
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", background: "#E7F6FF", padding: 72, position: "relative" }}>
-        <div style={{ display: "flex", flexDirection: "column", width: 640, justifyContent: "center" }}>
+        <div style={{ display: "flex", flexDirection: "column", width: 700, justifyContent: "center" }}>
           <div style={{ fontSize: 26, fontWeight: 700, letterSpacing: 3, color: "#0A6FBF", textTransform: "uppercase" }}>Neighborhood Learning Fund</div>
-          <div style={{ display: "flex", flexDirection: "column", fontSize: 54, fontWeight: 800, color: "#0B2545", lineHeight: 1.08, marginTop: 18 }}>
+          <div style={{ display: "flex", flexDirection: "column", fontSize: 52, fontWeight: 800, color: "#0B2545", lineHeight: 1.08, marginTop: 18 }}>
             <span>{org.headlineLead}</span>
             <div style={{ display: "flex", alignSelf: "flex-start", background: "#FFC83D", padding: "2px 12px", marginLeft: -12, marginTop: 8, borderRadius: 8 }}>{org.headlineHighlight}</div>
           </div>

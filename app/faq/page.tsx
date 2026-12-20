@@ -29,7 +29,23 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Which students qualify?",
-    a: "New York students in kindergarten through grade 12 who are eligible to attend public school, with household income under the federal limit for their county and family size (about three times the area median income). Many families qualify. Public school students get priority, followed by federal priority for returning students and their siblings.",
+    a: "For 2027–28, New York City students in kindergarten through grade 12 who are eligible to attend public school, with household income at or under the federal limit for their county and family size (300 percent of the area median income). Many families qualify. Children and relatives of our directors, officers and major donors can't receive scholarships.",
+  },
+  {
+    q: "Who decides who gets a scholarship?",
+    a: "Our board's Scholarship Committee approves every award, and a person reviews every approval and denial. Tutoring providers have no say in who gets a scholarship, and the committee never sees whether a family has donated.",
+  },
+  {
+    q: "What if there isn't enough money for every eligible student?",
+    a: "Eligible students are ranked in this order: (1) students who had a scholarship from us last year; (2) their brothers and sisters; (3) all other eligible students, public school students first, then lowest household income relative to the limit. Exact ties are broken by random draw. The first two steps are required by federal law. Students we can't fund go on a waitlist and are funded in order as more gifts come in.",
+  },
+  {
+    q: "How much is each scholarship?",
+    a: "Up to $2,000 per student per school year. The board sets the amount each spring based on what has been raised. We give full awards to as many students as funds allow rather than splitting small amounts across everyone, and at least 90 percent of what we raise goes to scholarships.",
+  },
+  {
+    q: "Can I appeal a decision?",
+    a: "Yes. Families are told in writing and can ask once for reconsideration within 30 days.",
   },
   {
     q: "Do families have to donate to get a scholarship?",

@@ -34,9 +34,20 @@ export default function Families() {
             <li>When applications open in spring 2027, you apply and pick an <Link href="/tutors">approved tutoring provider</Link> near you.</li>
             <li>We send a secure link to confirm your income, then pay the provider directly.</li>
           </ol>
+          <h3>How awards are decided</h3>
+          <p className="muted">
+            Our board&apos;s Scholarship Committee decides, never a tutoring provider, and never based on donations. If
+            there isn&apos;t enough money for every eligible student, we fund them in this order:
+          </p>
+          <ol className="muted">
+            <li>Students who had a scholarship from us last year.</li>
+            <li>Their brothers and sisters.</li>
+            <li>All other eligible students: public school students first, then lowest household income relative to the limit. Exact ties go to a random draw.</li>
+          </ol>
           <p className="small muted">
-            Students who got a scholarship last year, and their brothers and sisters, get priority the next year, as
-            federal law requires.
+            The first two steps are required by federal law. Each award is a full amount, up to $
+            {org.awardCap.toLocaleString()}, set each spring. Students we can&apos;t fund yet go on a waitlist in the
+            same order. <Link href="/faq">More in the FAQ</Link>.
           </p>
         </div>
         {familyApplicationsOpen() ? (
