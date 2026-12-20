@@ -26,15 +26,16 @@ export default function Home() {
       <section className="hero">
         <div className="wrap hero-grid">
           <div className="hero-copy">
-            <div className="eyebrow">A New York nonprofit for public school students</div>
+            <div className="eyebrow">A nonprofit for NYC public school students</div>
             <h1>
               {org.headlineLead} <span className="hl">{org.headlineHighlight}</span>
             </h1>
-            <p className="lede">
-              Give up to $1,700 to fund tutoring for New York students, then claim it back dollar for dollar as a federal
-              tax credit. You don&apos;t need kids to give: anyone who owes federal income tax can, and the whole
-              neighborhood gains when kids catch up.
-            </p>
+            <ul className="lede lede-list">
+              <li>Give up to $1,700 to fund tutoring for NYC public school students.</li>
+              <li>Claim it back dollar for dollar as a federal tax credit.</li>
+              <li>No kids needed: anyone who owes federal income tax can give.</li>
+              <li>The whole neighborhood gains when kids catch up.</li>
+            </ul>
             <div className="btn-row">
               <Link href="/donate" className="btn">{approved ? "Give $1,700" : "Get notified when giving opens"}</Link>
               <Link href="/families" className="btn secondary">Get tutoring for my child</Link>
@@ -81,7 +82,7 @@ export default function Home() {
             <div className="split-card families">
               <span className="tag">For families</span>
               <h3>Up to ${org.awardCap.toLocaleString()} a year in tutoring</h3>
-              <p>For K–12 students in New York. Pick an approved tutor and we pay them directly. Applying is free.</p>
+              <p>For K–12 students in New York City. Pick an approved tutor and we pay them directly. Applying is free.</p>
               <div className="btn-row"><Link href="/families" className="btn dark">Join the family list</Link></div>
             </div>
             <div className="split-card providers">
@@ -102,7 +103,7 @@ export default function Home() {
             <div className="stat-card c-red"><div className="stat">$1,700</div><p className="muted small">federal credit per person, $3,400 per couple</p></div>
             <div className="stat-card c-yellow"><div className="stat">${org.awardCap.toLocaleString()}</div><p className="muted small">scholarship per student, per year</p></div>
             <div className="stat-card c-green"><div className="stat">90%+</div><p className="muted small">of income must go to scholarships</p></div>
-            <div className="stat-card c-purple"><div className="stat">K–12</div><p className="muted small">students across New York</p></div>
+            <div className="stat-card c-purple"><div className="stat">K–12</div><p className="muted small">students across all five boroughs</p></div>
           </div>
         </div>
       </section>

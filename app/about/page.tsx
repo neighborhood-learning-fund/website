@@ -14,7 +14,7 @@ export default function About() {
       <section className="section">
         <div className="wrap narrow">
           <div className="eyebrow">About</div>
-          <h1>A community fund for New York learners.</h1>
+          <h1>A community fund for NYC learners.</h1>
           <p className="lede">
             {org.legalName} is an independent nonprofit that turns federal tax-credit gifts into tutoring for New York
             students in kindergarten through grade 12, with priority for public school students.

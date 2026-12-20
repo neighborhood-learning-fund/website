@@ -11,7 +11,7 @@ export default function DonatePage() {
       <div className="wrap grid-2" style={{ alignItems: "start", gap: 56 }}>
         <div>
           <div className="eyebrow">Give</div>
-          <h1 className="page-title">Turn your federal taxes into a tutor for a New York kid.</h1>
+          <h1 className="page-title">Turn your federal taxes into a tutor for an NYC kid.</h1>
           <p className="lede">
             Give up to ${org.creditCap.toLocaleString()} and claim a dollar-for-dollar federal tax credit on your 2027
             return, if you owe at least that much in federal income tax.

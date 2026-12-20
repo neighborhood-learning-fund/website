@@ -7,7 +7,7 @@ import { org, siteUrl } from "@/lib/config";
 
 
 const headline = `${org.headlineLead} ${org.headlineHighlight}`;
-const description = `${headline} ${org.pitch} A New York nonprofit funding tutoring for K–12 students.`;
+const description = `${headline} ${org.pitch} A New York nonprofit funding tutoring for NYC K–12 students.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),

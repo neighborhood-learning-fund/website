@@ -47,6 +47,12 @@ li { margin-bottom: 0.4em; }
 .small { font-size: 0.88rem; }
 .center { text-align: center; }
 .center .lede { margin-left: auto; margin-right: auto; }
+.lede-list { list-style: none; padding: 0; margin: 0 0 4px; display: grid; gap: 10px; }
+.lede-list li { position: relative; padding-left: 30px; line-height: 1.4; }
+.lede-list li::before { content: ""; position: absolute; left: 4px; top: 0.5em; width: 12px; height: 12px; border-radius: 4px; background: var(--sky); }
+.lede-list li:nth-child(2)::before { background: var(--orange); }
+.lede-list li:nth-child(3)::before { background: var(--green); }
+.lede-list li:nth-child(4)::before { background: var(--purple); }
 
 /* Rainbow stripe used as an accent */
 .rainbow { height: 6px; background: linear-gradient(90deg, var(--red) 0 16.6%, var(--orange) 0 33.3%, var(--yellow) 0 50%, var(--green) 0 66.6%, var(--sky) 0 83.3%, var(--purple) 0 100%); }

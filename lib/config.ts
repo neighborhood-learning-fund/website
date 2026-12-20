@@ -2,7 +2,7 @@
 export const org = {
   name: "Neighborhood Learning Fund",
   legalName: "Neighborhood Learning Fund, Inc.",
-  tagline: "Tutoring scholarships for New York public school students, funded by neighbors.",
+  tagline: "Tutoring scholarships for NYC public school students, funded by neighbors.",
   ein: process.env.NEXT_PUBLIC_ORG_EIN || "pending",
   email: process.env.NEXT_PUBLIC_ORG_EMAIL || "hello@neighborhoodlearningfund.org",
   address: process.env.NEXT_PUBLIC_ORG_ADDRESS || "[Mailing address], New York, NY",
