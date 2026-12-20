@@ -54,11 +54,57 @@ stripe listen --forward-to localhost:3000/api/stripe-webhook
 ```
 Set `NEXT_PUBLIC_ORG_STATUS=approved` and `DONATIONS_OPEN=true` locally to test checkout with Stripe test mode.
 
-## Next builds (not included yet)
-- Secure family applications with income documents: a private Supabase Storage bucket with signed upload URLs, behind an emailed magic link
-- Admin dashboard: donations, the 90% ratio, applications and awards
-- Year-end acknowledgment emailer, built from the `donor_year_totals` view
-- Provider invoices and payouts
+## Operations (staff dashboard, email, scholarships, payments)
+
+Everything runs from **/admin** (sign in with your name and `ADMIN_KEY`). Every staff action is written to the audit log with the name used to sign in.
+
+### Database
+Run `supabase/004_operations.sql` then `supabase/005_operations_functions.sql` in the Supabase SQL editor (both are safe to run again).
+
+### Email
+Every email is written to the `email_outbox` table first and shown at /admin/email, with a preview.
+Nothing leaves until **both** `RESEND_API_KEY` is set and `EMAIL_SENDING_ENABLED=true`. To turn sending on:
+1. Create a Resend account with neighborhoodlearningfund@gmail.com and verify the domain (adds DNS records).
+2. Add `RESEND_API_KEY`, `EMAIL_SENDING_ENABLED=true` and `CRON_SECRET` in Vercel and redeploy.
+3. Open /admin/email, look over what's queued (cancel anything stale), then press **Send queued now**.
+
+After that, emails go out right after each form, and a daily cron retries anything that failed (up to 5 tries). The same event never sends twice.
+
+| When | Family / provider / donor gets | Staff inbox gets |
+|---|---|---|
+| Family interest form | Confirmation | Alert |
+| Scholarship application | Confirmation with reference | Alert |
+| Staff clicks "send upload link" | Private upload link (30 days) | – |
+| Family finishes uploading | Confirmation | Alert |
+| Decision (awarded / waitlisted / not eligible) | Decision email (staff press the button) | – |
+| Provider application | Confirmation | Alert |
+| Provider approved | Portal link | – |
+| Invoice submitted / approved / rejected / paid | Status email | Alert on submit |
+| Donor waitlist signup | Confirmation with unsubscribe | – |
+| Gift paid (Stripe) | Receipt | Alert |
+| January | Year-end acknowledgment with donor number | – |
+| Donations open | One launch email to the waitlist (staff trigger, locked until donations are open) | – |
+
+### Scholarship cycle
+1. Turn on `FAMILY_APPLICATIONS_OPEN` in spring.
+2. Applications: send each family an upload link; they upload income documents to a private bucket (staff open them through 60-second links, each view logged).
+3. Enter verified income, household size and the board's income limit (300% of area median gross income). Tick prior recipient / sibling / disqualified person. Mark eligible.
+4. Propose an award (up to $1,700) and provider for each student.
+5. Awards page: the ranked list in policy order with the money-available cutline. Enter the Scholarship Committee approval reference and approve.
+6. Send award letters from OpenSign, mark sent, then mark signed: that activates the award.
+7. Queue decision emails; move eligible families without an award to the waitlist.
+
+### Provider payments
+1. Approve a provider (only after the agreement is signed in OpenSign). They're listed in the directory and emailed a private portal link.
+2. Providers submit monthly invoices for active students. The site checks rate caps ($90/hr one-on-one, $45/student-hr group), the month, the school year, duplicates and each student's remaining balance; the database re-checks balances in one transaction.
+3. Staff approve, an officer pays in the bank's website (over $5,000 needs a second officer), then records the confirmation number. The site never moves money.
+4. Finance page: expenses and the 90 percent test by year.
+
+### Tests
+`npm test` runs the scholarship-ranking and invoice-checking rules. `npm run typecheck` checks types.
+
+### Records
+Keep all records seven years. CSV exports for every table are on each dashboard page.
 
 ## Rules baked into the code
 - The donation form has no field for naming a student.

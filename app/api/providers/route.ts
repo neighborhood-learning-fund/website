@@ -1,6 +1,7 @@
 import { logSignup } from "@/lib/ab";
 import { onlineTutoringAllowed } from "@/lib/config";
 import { BOROUGHS, GRADE_BANDS, SUBJECTS, formatsFor } from "@/lib/programs";
+import { onProviderApplication } from "@/lib/notify";
 import { supabaseAdmin } from "@/lib/supabase";
 
 export const runtime = "nodejs";
@@ -37,7 +38,7 @@ export async function POST(req: Request) {
   }
   const tutorCount = Number(String(b.tutorCount ?? "").replace(/[^0-9]/g, ""));
 
-  const { error } = await supabaseAdmin().from("provider_interest").insert({
+  const { data, error } = await supabaseAdmin().from("provider_interest").insert({
     business_name: business,
     contact_name: contact,
     email,
@@ -59,8 +60,9 @@ export async function POST(req: Request) {
     has_insurance: true,
     sessions_outside_home: true,
     accepts_terms: true,
-  });
-  if (error) return Response.json({ error: "Could not save. Please email us instead." }, { status: 500 });
+  }).select("id").single();
+  if (error || !data) return Response.json({ error: "Could not save. Please email us instead." }, { status: 500 });
   await logSignup(req, "provider_application");
+  await onProviderApplication(data.id, { name: contact, email, business, boroughs });
   return Response.json({ ok: true });
 }

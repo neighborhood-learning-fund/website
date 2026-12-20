@@ -2,6 +2,7 @@ import Stripe from "stripe";
 import { supabaseAdmin } from "@/lib/supabase";
 import { formatDonorNumber } from "@/lib/donorNumber";
 import { org } from "@/lib/config";
+import { queueReceipt } from "@/lib/notify";
 
 export const runtime = "nodejs";
 
@@ -60,7 +61,7 @@ export async function POST(req: Request) {
     }
 
     const paid = s.payment_status === "paid";
-    await db.from("donations").upsert(
+    const { data: saved } = await db.from("donations").upsert(
       {
         donor_id: donorId,
         stripe_session_id: s.id,
@@ -74,15 +75,19 @@ export async function POST(req: Request) {
         paid_at: paid ? new Date().toISOString() : null,
       },
       { onConflict: "stripe_session_id" }
-    );
+    ).select("id").single();
+    if (paid && saved) await queueReceipt(saved.id);
   }
 
   if (event.type === "checkout.session.async_payment_succeeded") {
     const s = event.data.object as Stripe.Checkout.Session;
-    await db
+    const { data: saved } = await db
       .from("donations")
       .update({ status: "paid", paid_at: new Date().toISOString(), payment_method: "us_bank_account" })
-      .eq("stripe_session_id", s.id);
+      .eq("stripe_session_id", s.id)
+      .select("id")
+      .maybeSingle();
+    if (saved) await queueReceipt(saved.id);
   }
 
   if (event.type === "checkout.session.async_payment_failed") {

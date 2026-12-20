@@ -2,6 +2,7 @@ import { logSignup } from "@/lib/ab";
 import { familyApplicationsOpen } from "@/lib/config";
 import { BOROUGHS, INCOME_BANDS, SUBJECTS } from "@/lib/programs";
 import { approvedProviderIds } from "@/lib/providers";
+import { onFamilyApplication } from "@/lib/notify";
 import { supabaseAdmin } from "@/lib/supabase";
 
 export const runtime = "nodejs";
@@ -66,7 +67,7 @@ export async function POST(req: Request) {
   const choice1 = pick(b.providerChoice1);
   const choice2 = choice1 ? pick(b.providerChoice2) : null;
 
-  const { error } = await supabaseAdmin().from("family_applications").insert({
+  const { data, error } = await supabaseAdmin().from("family_applications").insert({
     parent_name: parent,
     email,
     phone: clip(b.phone, 40) || null,
@@ -80,8 +81,9 @@ export async function POST(req: Request) {
     provider_choice_2: choice2 !== choice1 ? choice2 : null,
     notes: clip(b.notes, 2000) || null,
     attests_true: true,
-  });
-  if (error) return Response.json({ error: "Could not save. Please email us instead." }, { status: 500 });
+  }).select("id").single();
+  if (error || !data) return Response.json({ error: "Could not save. Please email us instead." }, { status: 500 });
   await logSignup(req, "family_application");
+  await onFamilyApplication(data.id, { name: parent, email, borough, students: students.map((s: any) => s.first_name) });
   return Response.json({ ok: true });
 }

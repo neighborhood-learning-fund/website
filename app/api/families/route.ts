@@ -1,4 +1,5 @@
 import { logSignup } from "@/lib/ab";
+import { onFamilyInterest } from "@/lib/notify";
 import { supabaseAdmin } from "@/lib/supabase";
 
 export const runtime = "nodejs";
@@ -17,7 +18,7 @@ export async function POST(req: Request) {
     return Response.json({ error: "Please fill in your name, email, borough and number of children." }, { status: 400 });
   }
 
-  const { error } = await supabaseAdmin().from("family_interest").insert({
+  const { data, error } = await supabaseAdmin().from("family_interest").insert({
     parent_name: parent,
     email,
     phone: String(b.phone || "").slice(0, 40) || null,
@@ -28,8 +29,9 @@ export async function POST(req: Request) {
     services: Array.isArray(b.services) ? b.services.slice(0, 8).map(String) : [],
     language: String(b.language || "").slice(0, 40) || null,
     notes: String(b.notes || "").slice(0, 2000) || null,
-  });
-  if (error) return Response.json({ error: "Could not save. Please email us instead." }, { status: 500 });
+  }).select("id").single();
+  if (error || !data) return Response.json({ error: "Could not save. Please email us instead." }, { status: 500 });
   await logSignup(req, "family_interest");
+  await onFamilyInterest(data.id, { name: parent, email, borough: county, children });
   return Response.json({ ok: true });
 }

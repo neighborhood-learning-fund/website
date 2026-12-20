@@ -1,4 +1,5 @@
 import { logSignup } from "@/lib/ab";
+import { onWaitlist } from "@/lib/notify";
 import { supabaseAdmin } from "@/lib/supabase";
 
 export const runtime = "nodejs";
@@ -11,8 +12,9 @@ export async function POST(req: Request) {
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
     return Response.json({ error: "Please enter a valid email." }, { status: 400 });
   }
-  const { error } = await supabaseAdmin().from("waitlist").upsert({ email }, { onConflict: "email" });
+  const { error } = await supabaseAdmin().from("waitlist").upsert({ email, unsubscribed_at: null }, { onConflict: "email" });
   if (error) return Response.json({ error: "Could not save. Please try again." }, { status: 500 });
   await logSignup(req, "donor_waitlist");
+  await onWaitlist(email);
   return Response.json({ ok: true });
 }
