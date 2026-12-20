@@ -90,6 +90,9 @@ export function Footer() {
             <ul>
               <li><Link href="/about">About and finances</Link></li>
               <li><Link href="/faq">Frequently asked questions</Link></li>
+              <li><Link href="/guides">Guides</Link></li>
+              <li><Link href="/es/guides" lang="es">Guías en español</Link></li>
+              <li><Link href="/zh/guides" lang="zh-Hans">中文指南</Link></li>
             </ul>
           </div>
         </div>

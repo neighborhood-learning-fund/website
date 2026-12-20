@@ -2,8 +2,9 @@
 
 import { useEffect } from "react";
 
-// Homepage A/B test. A = normal scrolling. B = each scroll moves to the next section.
-// Logs anonymous interactions to /api/ab for the stats page.
+// Homepage A/B testing framework. Assigns each visitor version A or B and logs
+// anonymous interactions to /api/ab for the stats page at /admin/ab.
+// No test is running: both versions currently look the same.
 export function HomeExperiment() {
   useEffect(() => {
     let alive = true;
@@ -56,42 +57,12 @@ export function HomeExperiment() {
       else if (hiddenAt) { hiddenTotal += Date.now() - hiddenAt; hiddenAt = 0; }
     };
 
-    // Version B on a mouse or trackpad: one wheel gesture = one section, like a swipe.
-    // Touch screens use the CSS snap points directly. Sections taller than the screen
-    // scroll normally until their edge, so nothing gets skipped.
-    let locked = false, lockStart = 0, lastWheel = 0;
-    const targets = [...sections, ...(footer ? [footer as HTMLElement] : [])];
-    const headerH = () => (document.querySelector(".header") as HTMLElement | null)?.offsetHeight ?? 76;
-    const onWheel = (e: WheelEvent) => {
-      const now = Date.now();
-      if (locked) {
-        if (now - lockStart > 650 && now - lastWheel > 180) locked = false;
-        else { lastWheel = now; e.preventDefault(); return; }
-      }
-      if (Math.abs(e.deltaY) < 2 || e.ctrlKey) return;
-      const dir = e.deltaY > 0 ? 1 : -1;
-      const pad = headerH();
-      const tops = targets.map((t, i) => (i === 0 ? 0 : t.getBoundingClientRect().top + window.scrollY - pad));
-      let i = 0;
-      tops.forEach((t, k) => { if (t <= window.scrollY + 4) i = k; });
-      const r = targets[i].getBoundingClientRect();
-      if (dir > 0 && r.bottom > window.innerHeight + 4) return;
-      if (dir < 0 && window.scrollY > tops[i] + 4) return;
-      const next = i + dir;
-      if (next < 0 || next >= targets.length) return;
-      e.preventDefault();
-      locked = true; lockStart = now; lastWheel = now;
-      window.scrollTo({ top: tops[next], behavior: "smooth" });
-    };
-
     fetch("/api/ab", { cache: "no-store" })
       .then((r) => r.json())
       .then(({ variant }: { variant: "A" | "B" }) => {
         if (!alive) return;
-        if (variant === "B") {
-          root.classList.add("snap-scroll");
-          window.addEventListener("wheel", onWheel, { passive: false });
-        }
+        // To test something new, apply version B's change here, e.g.
+        // if (variant === "B") root.classList.add("home-b");
         root.dataset.variant = variant;
         send("view");
         sections.forEach((s) => io.observe(s));
@@ -106,8 +77,6 @@ export function HomeExperiment() {
       alive = false;
       sendTime();
       io.disconnect();
-      root.classList.remove("snap-scroll");
-      window.removeEventListener("wheel", onWheel);
       document.removeEventListener("click", onClick);
       document.removeEventListener("visibilitychange", onVis);
       window.removeEventListener("pagehide", sendTime);

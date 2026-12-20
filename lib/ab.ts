@@ -1,6 +1,6 @@
 import { supabaseAdmin } from "./supabase";
 
-// The homepage scroll test. A = normal scrolling, B = snaps to one section at a time.
+// The current homepage experiment. Change the name for each new test so stats start fresh.
 export const EXPERIMENT = "home-scroll";
 export const VARIANT_COOKIE = "nlf_ab_home";
 export const VISITOR_COOKIE = "nlf_vid";

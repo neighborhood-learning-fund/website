@@ -61,7 +61,8 @@ export default async function AbAdmin({ searchParams }: { searchParams: Promise<
     <section className="section">
       <div className="wrap">
         <div className="eyebrow">Homepage A/B test</div>
-        <h1 className="page-title">A: normal scrolling. B: one section per scroll.</h1>
+        <h1 className="page-title">Version A vs. version B</h1>
+        <p className="lede">No test is running right now: both versions look the same. To start a new test, add version B&apos;s change in components/HomeExperiment.tsx and give the experiment a new name in lib/ab.ts.</p>
         <div className="card" style={{ margin: "24px 0 32px" }}>
           <p style={{ marginTop: 0 }}><strong>Now live:</strong> {modeLabel}</p>
           <form method="post" action="/api/admin/ab-mode" className="btn-row" style={{ marginTop: 8 }}>
@@ -74,7 +75,7 @@ export default async function AbAdmin({ searchParams }: { searchParams: Promise<
 
         <div className="table-wrap">
           <table className="data-table">
-            <thead><tr><th>Measure</th><th>A (normal)</th><th>B (snap)</th><th>Difference real?</th></tr></thead>
+            <thead><tr><th>Measure</th><th>A</th><th>B</th><th>Difference real?</th></tr></thead>
             <tbody>
               <tr><td>Visitors</td><td>{A?.visitors ?? 0}</td><td>{B?.visitors ?? 0}</td><td></td></tr>
               {metrics.map((m) => {
