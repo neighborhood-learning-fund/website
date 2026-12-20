@@ -28,11 +28,12 @@ export default function Home() {
           <div className="hero-copy">
             <div className="eyebrow">A New York nonprofit for public school students</div>
             <h1>
-              Your taxes can pay for <span className="hl">a kid&apos;s tutor.</span>
+              Keep your tax dollars in New York, <span className="hl">tutoring kids on your block.</span>
             </h1>
             <p className="lede">
               Give up to $1,700 to fund tutoring for New York students, then claim it back dollar for dollar as a federal
-              tax credit. Same taxes, and a kid on your block gets help in reading or math.
+              tax credit. You don&apos;t need kids to give: anyone who owes federal income tax can, and the whole
+              neighborhood gains when kids catch up.
             </p>
             <div className="btn-row">
               <Link href="/donate" className="btn">{approved ? "Give $1,700" : "Get notified when giving opens"}</Link>
