@@ -7,9 +7,9 @@ export const metadata = {
 };
 
 const BOARD = [
-  { name: "[Director name]", role: "President" },
-  { name: "[Director name]", role: "Secretary" },
-  { name: "[Director name]", role: "Treasurer" },
+  { name: "Benjamin Bradlow", role: "President and founder" },
+  { name: "Jacob Federici", role: "Chair of the Board and Secretary" },
+  { name: "Jagar Nath Bhan", role: "Treasurer" },
 ];
 
 export default function About() {
