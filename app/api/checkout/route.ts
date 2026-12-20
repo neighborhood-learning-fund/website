@@ -58,7 +58,7 @@ export async function POST(req: Request) {
           currency: "usd",
           unit_amount: amount,
           product_data: {
-            name: `Scholarship contribution — ${org.name}`,
+            name: `${org.name} scholarship contribution`,
             description: "Qualified cash contribution intended for the Federal Scholarship Tax Credit (IRC §25F).",
           },
         },

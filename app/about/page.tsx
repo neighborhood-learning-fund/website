@@ -29,7 +29,7 @@ export default function About() {
       <section className="section alt">
         <div className="wrap">
           <div className="eyebrow">How we&apos;re run</div>
-          <h2>Rules we follow, in plain language.</h2>
+          <h2>Rules we follow.</h2>
           <div className="grid-3" style={{ marginTop: 28 }}>
             <div className="card top-sky"><h3>90% or more to scholarships</h3><p className="muted">Federal law requires it. Our Treasurer reports the ratio to the board at every meeting.</p></div>
             <div className="card top-green"><h3>A separate account</h3><p className="muted">Tax-credit gifts sit in their own bank account, apart from operating funds.</p></div>

@@ -34,7 +34,7 @@ export function FamilyApplication({ providers, preselected, online = false }: { 
   const options = (exclude?: string) =>
     nearby.filter((p) => String(p.id) !== exclude).map((p) => (
       <option key={p.id} value={p.id}>
-        {p.name} — {p.neighborhood ? `${p.neighborhood}, ` : ""}{p.borough}{online && isOnline(p) ? " or online" : ""} ({p.subjects.slice(0, 3).join(", ")})
+        {p.name}: {p.neighborhood ? `${p.neighborhood}, ` : ""}{p.borough}{online && isOnline(p) ? " or online" : ""} ({p.subjects.slice(0, 3).join(", ")})
       </option>
     ));
 
@@ -159,7 +159,7 @@ export function FamilyApplication({ providers, preselected, online = false }: { 
             <label htmlFor="c1">First choice</label>
             <select id="c1" value={choice1} onChange={(e) => { setChoice1(e.target.value); if (e.target.value === choice2) setChoice2(""); }}>
               <option value="">No preference, match me</option>
-              {pre && !nearby.some((p) => p.id === pre.id) && <option value={pre.id}>{pre.name} — {pre.borough}</option>}
+              {pre && !nearby.some((p) => p.id === pre.id) && <option value={pre.id}>{pre.name}: {pre.borough}</option>}
               {options()}
             </select>
           </div>

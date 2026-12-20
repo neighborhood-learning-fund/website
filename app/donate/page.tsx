@@ -20,6 +20,7 @@ export default function DonatePage() {
             <li>Credit is up to $1,700 per person, or $3,400 for a married couple who each give.</li>
             <li>You receive your acknowledgment and donor number by January 31.</li>
             <li>You claim the credit on IRS Form 8525 with your 2027 return.</li>
+            <li>Gifts made in 2027 pay for tutoring in the 2027–28 school year, starting in September.</li>
             <li>Gifts go to the shared scholarship fund. They can&apos;t be designated for a particular student or tutoring provider.</li>
           </ul>
           <p className="small muted">

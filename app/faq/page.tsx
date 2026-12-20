@@ -40,6 +40,10 @@ const FAQ: { q: string; a: string }[] = [
     a: "Eligible students are ranked in this order: (1) students who had a scholarship from us last year; (2) their brothers and sisters; (3) all other eligible students, public school students first, then lowest household income relative to the limit. Exact ties are broken by random draw. The first two steps are required by federal law. Students we can't fund go on a waitlist and are funded in order as more gifts come in.",
   },
   {
+    q: "When do scholarships start?",
+    a: "Families apply in spring 2027, and the first awards go out in August 2027 for tutoring starting in September. Gifts arrive all year, so we award in rounds: the first round uses what we've raised by summer, and we fund more students from the waitlist as new gifts come in.",
+  },
+  {
     q: "How much is each scholarship?",
     a: "Up to $1,700 per student per school year, the same as the most one person can give for the tax credit, so one full gift funds about one student's year of tutoring. The board sets the amount each spring based on what has been raised. We give full awards to as many students as funds allow rather than splitting small amounts across everyone, and at least 90 percent of what we raise goes to scholarships.",
   },
@@ -66,7 +70,7 @@ export default function Faq() {
     <section className="section">
       <div className="wrap narrow">
         <div className="eyebrow">FAQ</div>
-        <h1>Questions, answered plainly.</h1>
+        <h1>Frequently asked questions</h1>
         <div className="faq" style={{ marginTop: 24 }}>
           {FAQ.map((f) => (
             <details key={f.q}>
