@@ -14,6 +14,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/providers/apply", 0.4, "monthly"],
     ["/families/apply", 0.5, "monthly"],
     ["/about", 0.6, "monthly"],
+    ["/privacy", 0.2, "yearly"],
+    ["/terms", 0.2, "yearly"],
   ];
   const main: MetadataRoute.Sitemap = pages.map(([path, priority, changeFrequency]) => ({ url: `${base}${path}`, lastModified: new Date(), changeFrequency, priority }));
   const alts = (slug?: string) => ({ languages: Object.fromEntries(LANGS.map((l) => [HREFLANG[l], `${base}${guidePath(l, slug)}`])) });

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { LogoMark, Wordmark } from "./Logo";
-import { nyDisclosure, org, orgStatus } from "@/lib/config";
+import { nyDisclosure, org, orgStatus, socials } from "@/lib/config";
 
 export function StatusBanner() {
   if (orgStatus() === "approved") {
@@ -75,6 +75,13 @@ export function Footer() {
               )}
               <a href={`mailto:${org.email}`}>{org.email}</a>
             </p>
+            {socials.some((x) => x.url) && (
+              <p className="social-links">
+                {socials.filter((x) => x.url).map((x) => (
+                  <a key={x.name} href={x.url} rel="me noopener" target="_blank">{x.name}</a>
+                ))}
+              </p>
+            )}
           </div>
           <div>
             <h4>Get involved</h4>
@@ -83,6 +90,7 @@ export function Footer() {
               <li><Link href="/families">Apply for tutoring</Link></li>
               <li><Link href="/tutors">Find a tutor</Link></li>
               <li><Link href="/providers">Become a provider</Link></li>
+              <li><Link href="/guides/payroll-giving-scholarship-tax-credit">For employers</Link></li>
             </ul>
           </div>
           <div>
@@ -93,6 +101,7 @@ export function Footer() {
               <li><Link href="/guides">Guides</Link></li>
               <li><Link href="/es/guides" lang="es">Guías en español</Link></li>
               <li><Link href="/zh/guides" lang="zh-Hans">中文指南</Link></li>
+              <li><a href={`mailto:${org.email}`}>Contact us</a></li>
             </ul>
           </div>
         </div>
@@ -102,6 +111,10 @@ export function Footer() {
             EIN {org.ein}. 501(c)(3) status {orgStatus() === "approved" ? "recognized by the IRS" : "applied for"}.
           </p>
           <p>{nyDisclosure}</p>
+          <p className="legal-links">
+            <Link href="/privacy">Privacy policy</Link>
+            <Link href="/terms">Terms of use</Link>
+          </p>
           <p>
             Contributions may qualify for the Federal Scholarship Tax Credit (Internal Revenue Code §25F), limited to
             ${org.creditCap.toLocaleString()} per taxpayer and to your federal income tax liability. Gifts cannot be

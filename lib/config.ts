@@ -15,6 +15,15 @@ export const org = {
   awardCap: 1700,
 };
 
+// Social profiles shown in the footer. Leave a url empty until the account exists.
+export const socials: { name: string; url: string }[] = [
+  { name: "LinkedIn", url: "https://www.linkedin.com/company/neighborhood-learning-fund" },
+  { name: "Facebook", url: "" },
+  { name: "Instagram", url: "" },
+  { name: "YouTube", url: "https://www.youtube.com/@NeighborhoodLearningFund" },
+  { name: "X", url: "" },
+];
+
 // "pending"  = applied to New York's 2027 SGO list; donations closed, waitlist open.
 // "approved" = on New York's published list; donations open.
 export type OrgStatus = "pending" | "approved";

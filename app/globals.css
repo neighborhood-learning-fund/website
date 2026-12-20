@@ -283,3 +283,8 @@ fieldset.student { min-width: 0; }
 .guide-cards a { display: grid; gap: 4px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 16px; background: #fff; text-decoration: none; color: var(--ink); box-shadow: var(--shadow); }
 .guide-cards a:hover { border-color: var(--sky); }
 .guide-cards span { color: var(--ink-2); font-size: 0.95rem; }
+
+.legal-links { display: flex; gap: 20px; flex-wrap: wrap; }
+.legal-links a { color: inherit; text-decoration: underline; }
+.social-links { display: flex; gap: 16px; flex-wrap: wrap; }
+.social-links a { color: inherit; font-weight: 600; }

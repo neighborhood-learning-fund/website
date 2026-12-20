@@ -3,7 +3,7 @@ import "@fontsource-variable/bricolage-grotesque";
 import "@fontsource-variable/inter";
 import "./globals.css";
 import { Footer, Header, StatusBanner } from "@/components/SiteChrome";
-import { org, siteUrl } from "@/lib/config";
+import { org, siteUrl, socials } from "@/lib/config";
 
 
 const headline = `${org.headlineLead} ${org.headlineHighlight}`;
@@ -38,6 +38,7 @@ const jsonLd = {
       email: org.email,
       description: "A New York nonprofit scholarship granting organization that turns the $1,700 federal scholarship tax credit into tutoring scholarships for NYC public school students.",
       areaServed: { "@type": "City", name: "New York City" },
+      sameAs: socials.filter((s) => s.url).map((s) => s.url),
       knowsAbout: ["Federal Scholarship Tax Credit", "Education Freedom Tax Credit", "Section 25F", "Tutoring scholarships"],
     },
     { "@type": "WebSite", "@id": `${siteUrl()}/#site`, url: siteUrl(), name: org.name, publisher: { "@id": `${siteUrl()}/#org` } },
