@@ -1,0 +1,69 @@
+import { org, orgStatus } from "@/lib/config";
+
+export const metadata = { title: `About — ${org.name}` };
+
+const BOARD = [
+  { name: "[Director name]", role: "President" },
+  { name: "[Director name]", role: "Secretary" },
+  { name: "[Director name]", role: "Treasurer" },
+];
+
+export default function About() {
+  return (
+    <>
+      <section className="section">
+        <div className="wrap narrow">
+          <div className="eyebrow">About</div>
+          <h1>A community fund for New York learners.</h1>
+          <p className="lede">
+            {org.legalName} is an independent nonprofit that turns federal tax-credit gifts into tutoring for New York
+            students in kindergarten through grade 12, with priority for public school students.
+          </p>
+          <p className="muted">
+            We operate under Section 25F of the Internal Revenue Code. We are not a government agency, and we
+            don&apos;t run a school. We fund help that families choose from approved providers.
+          </p>
+        </div>
+      </section>
+
+      <section className="section alt">
+        <div className="wrap">
+          <div className="eyebrow">How we&apos;re run</div>
+          <h2>Rules we follow, in plain language.</h2>
+          <div className="grid-3" style={{ marginTop: 28 }}>
+            <div className="card"><h3>90% or more to scholarships</h3><p className="muted">Federal law requires it. Our Treasurer reports the ratio to the board at every meeting.</p></div>
+            <div className="card"><h3>A separate account</h3><p className="muted">Tax-credit gifts sit in their own bank account, apart from operating funds.</p></div>
+            <div className="card"><h3>Fair, written criteria</h3><p className="muted">Awards follow verified income and federal priority rules. Donors never pick recipients.</p></div>
+            <div className="card"><h3>No insider awards</h3><p className="muted">Directors, officers, major donors and their families can&apos;t receive scholarships.</p></div>
+            <div className="card"><h3>Independent board</h3><p className="muted">Most directors are independent, and anyone with a conflict sits out the vote.</p></div>
+            <div className="card"><h3>Public filings</h3><p className="muted">We file Form 990 with the IRS and CHAR500 with the New York Attorney General every year.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="wrap grid-2">
+          <div>
+            <div className="eyebrow">Board of directors</div>
+            {BOARD.map((b, i) => (
+              <p key={i}><strong>{b.name}</strong><br /><span className="muted">{b.role}</span></p>
+            ))}
+          </div>
+          <div>
+            <div className="eyebrow">Organization</div>
+            <p>
+              {org.legalName}
+              <br />
+              EIN {org.ein}
+              <br />
+              501(c)(3): {orgStatus() === "approved" ? "recognized by the IRS" : "application filed"}
+              <br />
+              New York SGO list: {orgStatus() === "approved" ? "approved for 2027" : "application filed for 2027"}
+            </p>
+            <p className="muted small">Annual reports and Form 990 will be posted here after our first year.</p>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
