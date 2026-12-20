@@ -18,10 +18,10 @@ export const org = {
 // Social profiles shown in the footer. Leave a url empty until the account exists.
 export const socials: { name: string; url: string }[] = [
   { name: "LinkedIn", url: "https://www.linkedin.com/company/neighborhood-learning-fund" },
-  { name: "Facebook", url: "" },
-  { name: "Instagram", url: "" },
+  { name: "Facebook", url: "https://www.facebook.com/neighborhoodlearningfund" },
+  { name: "Instagram", url: "https://www.instagram.com/neighborhoodlearningfund" },
   { name: "YouTube", url: "https://www.youtube.com/@NeighborhoodLearningFund" },
-  { name: "X", url: "" },
+  { name: "X", url: "https://x.com/NbhdLearnFund" },
 ];
 
 // "pending"  = applied to New York's 2027 SGO list; donations closed, waitlist open.
