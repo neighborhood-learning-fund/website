@@ -36,7 +36,7 @@ export default function Home() {
               {org.headlineLead} <span className="hl">{org.headlineHighlight}</span>
             </h1>
             <ul className="lede lede-list">
-              <li><strong>Give $1,700 and fund about one NYC public school student&apos;s year of tutoring.</strong></li>
+              <li><strong>Give $1,700 and fund ~1 NYC public school student&apos;s year of tutoring.</strong></li>
               <li>Claim it back dollar for dollar as a federal tax credit.</li>
               <li>No kids needed: anyone who owes federal income tax can give.</li>
               <li>Your gift stays in NYC, paid straight to vetted local tutors.</li>
@@ -53,7 +53,7 @@ export default function Home() {
               <div className="credit-row"><span>You give in 2027</span><strong>$1,700</strong></div>
               <div className="credit-row"><span>Federal tax credit on your 2027 return</span><strong>−$1,700</strong></div>
               <div className="credit-total"><span>Your net cost, if you owe at least $1,700 in federal income tax</span><strong>$0</strong></div>
-              <div className="credit-kid">= about one NYC kid&apos;s year of tutoring</div>
+              <div className="credit-kid">= ~1 NYC kid&apos;s year of tutoring</div>
             </aside>
           </div>
         </div>
@@ -64,14 +64,14 @@ export default function Home() {
           <div className="center">
             <div className="eyebrow">One gift, one kid</div>
             <h2>$1,700 in. $1,700 back. One kid tutored.</h2>
-            <p className="lede">The most you can give for the credit is the same as our largest scholarship, so one full gift funds about one student&apos;s year of tutoring.</p>
+            <p className="lede">The most you can give for the credit is the same as our largest scholarship, so one full gift funds ~1 student&apos;s year of tutoring.</p>
           </div>
           <div className="equation" role="group" aria-label="How one gift becomes one scholarship">
             <div className="eq-tile c-red"><div className="eq-num">$1,700</div><p>you give</p></div>
             <div className="eq-sign" aria-hidden="true">=</div>
             <div className="eq-tile c-yellow"><div className="eq-num">$1,700</div><p>back on your federal taxes</p></div>
             <div className="eq-sign eq-arrow" aria-hidden="true">→</div>
-            <div className="eq-tile c-green"><div className="eq-num">1 kid</div><p>a year of tutoring, about 38 hours in a small group</p></div>
+            <div className="eq-tile c-green"><div className="eq-num">~1 kid</div><p>a year of tutoring, about 38 hours in a small group</p></div>
           </div>
           <p className="small muted center" style={{ marginTop: 20 }}>Scholarships are up to ${org.awardCap.toLocaleString()} per student per year. At least 90% of what we raise goes to scholarships.</p>
         </div>
