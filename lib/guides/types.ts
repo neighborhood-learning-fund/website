@@ -43,3 +43,9 @@ export function guidePath(lang: Lang, slug?: string) {
   const base = lang === "en" ? "/guides" : `/${lang}/guides`;
   return slug ? `${base}/${slug}` : base;
 }
+
+// Stable id for a guide section heading, used for links like /guides/form-8525#how-to-fill-it-in.
+export function sectionAnchor(heading: string) {
+  return heading.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "section";
+}
+export const GUIDE_FAQ_ANCHOR = "questions";

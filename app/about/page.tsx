@@ -7,9 +7,9 @@ export const metadata = {
 };
 
 const BOARD = [
-  { name: "Benjamin Bradlow", role: "President and founder" },
-  { name: "Jacob Federici", role: "Chair of the Board and Secretary" },
-  { name: "Jagar Nath Bhan", role: "Treasurer" },
+  { name: "Benjamin Bradlow", role: "President and founder", email: "ben@neighborhoodlearningfund.org" },
+  { name: "Jacob Federici", role: "Chair of the Board and Secretary", email: "jacob@neighborhoodlearningfund.org" },
+  { name: "Jagar Nath Bhan", role: "Treasurer", email: "jagar@neighborhoodlearningfund.org" },
 ];
 
 export default function About() {
@@ -53,7 +53,7 @@ export default function About() {
               <p className="muted">Our founding board of three directors is being seated in December 2026. Their names will be listed here.</p>
             ) : (
               BOARD.map((b, i) => (
-                <p key={i}><strong>{b.name}</strong><br /><span className="muted">{b.role}</span></p>
+                <p key={i}><strong>{b.name}</strong><br /><span className="muted">{b.role}</span><br /><a href={`mailto:${b.email}`} className="small">{b.email}</a></p>
               ))
             )}
           </div>
@@ -68,6 +68,7 @@ export default function About() {
               <br />
               New York SGO list: {statusText().aboutList}
             </p>
+            <p>General questions: <a href={`mailto:${org.email}`}>{org.email}</a></p>
             <p className="muted small">Annual reports and Form 990 will be posted here after our first year.</p>
           </div>
         </div>

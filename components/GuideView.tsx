@@ -3,7 +3,7 @@ import { Fragment } from "react";
 import { boroughLabel, guidePath, LANG_LABEL, LANGS, SETS, type Guide, type Lang } from "@/lib/guides";
 import { listApprovedProviders } from "@/lib/providers";
 import { siteUrl } from "@/lib/config";
-import { GUIDE_UPDATED } from "@/lib/guides/types";
+import { GUIDE_FAQ_ANCHOR, GUIDE_UPDATED, sectionAnchor } from "@/lib/guides/types";
 
 // Turns "[label](/path)" inside guide text into links.
 function Rich({ text }: { text: string }) {
@@ -81,7 +81,7 @@ export async function GuideArticle({ lang, guide }: { lang: Lang; guide: Guide }
         <p className="lede"><Rich text={guide.intro} /></p>
         {providerLine && <p className="callout"><Rich text={providerLine} /></p>}
         {guide.sections.map((s) => (
-          <div key={s.h} className="guide-section">
+          <div key={s.h} className="guide-section" id={lang === "en" ? sectionAnchor(s.h) : undefined}>
             <h2>{s.h}</h2>
             {s.p?.map((t, i) => <p key={i}><Rich text={t} /></p>)}
             {s.ul && <ul>{s.ul.map((t, i) => <li key={i}><Rich text={t} /></li>)}</ul>}
@@ -89,7 +89,7 @@ export async function GuideArticle({ lang, guide }: { lang: Lang; guide: Guide }
           </div>
         ))}
         {guide.faqs?.length ? (
-          <div className="guide-section">
+          <div className="guide-section" id={GUIDE_FAQ_ANCHOR}>
             <h2>{set.faqHeading}</h2>
             <div className="faq">
               {guide.faqs.map((f) => (
