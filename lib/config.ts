@@ -10,7 +10,7 @@ export const org = {
   // so change them here and everything updates together.
   headlineLead: "Turn your tax bill",
   headlineHighlight: "into tutoring for NYC kids.",
-  pitch: "Give up to $1,700 and claim it back dollar for dollar as a federal tax credit.",
+  pitch: "Give up to $1,700 and claim it back as a federal tax credit, if you owe at least that much in tax.",
   creditCap: 1700,
   awardCap: 1700,
 };

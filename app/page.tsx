@@ -41,7 +41,7 @@ export default function Home() {
             </h1>
             <ul className="lede lede-list">
               <li><strong>Give up to $1,700. A full $1,700 gift funds ~1 NYC public school student&apos;s year of tutoring.</strong></li>
-              <li>Claim it back dollar for dollar as a federal tax credit.</li>
+              <li>Claim it back dollar for dollar as a federal tax credit, if you owe at least that much in federal income tax.</li>
               <li>No kids needed: anyone who owes federal income tax can give.</li>
               <li>Your gift stays in NYC, paid straight to vetted local tutors.</li>
             </ul>
@@ -155,7 +155,7 @@ export default function Home() {
           <div className="cta-band">
             <div>
               <h2>One gift. One kid&apos;s year of tutoring.</h2>
-              <p>{approved ? "Give up to $1,700 today and claim it back on your 2027 taxes." : "We open for gifts once New York publishes its 2027 list. Get an email the day we do."}</p>
+              <p>{approved ? "Give up to $1,700 today and claim it back on your 2027 taxes, if you owe at least that much." : "We open for gifts once New York publishes its 2027 list. Get an email the day we do."}</p>
             </div>
             <div className="btn-row" style={{ marginTop: 0, justifyContent: "flex-end" }}>
               <Link href="/donate" className="btn dark">{approved ? "Give now" : "Get notified"}</Link>

@@ -40,7 +40,7 @@ export default function Families() {
               <ol>
                 <li>Now: join the interest list. It takes two minutes.</li>
                 <li>Spring 2027: apply and pick an <Link href="/tutors">approved tutoring provider</Link> near you. We send a secure link to confirm your income.</li>
-                <li>August 2027: first awards go out. Tutoring starts in September, and we pay the provider directly.</li>
+                <li>August 2027 (planned): first awards go out. Tutoring is planned to start in September, and we pay the provider directly.</li>
                 <li>Rest of the school year: gifts keep coming in, so we fund more students from the waitlist as money arrives.</li>
               </ol>
             </details>

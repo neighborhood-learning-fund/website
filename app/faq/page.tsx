@@ -49,7 +49,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "When do scholarships start?",
-    a: "Families apply in spring 2027, and the first awards go out in August 2027 for tutoring starting in September. Gifts arrive all year, so we award in rounds: the first round uses what we've raised by summer, and we fund more students from the waitlist as new gifts come in.",
+    a: "Families apply in spring 2027, and the first awards are planned for August 2027, with tutoring planned to start in September. Gifts arrive all year, so we award in rounds: the first round uses what we've raised by summer, and we fund more students from the waitlist as new gifts come in.",
   },
   {
     q: "How much is each scholarship?",

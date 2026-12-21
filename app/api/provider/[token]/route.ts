@@ -3,6 +3,7 @@ import { nyToday, portalAwards, providerForToken } from "@/lib/providerPortal";
 import { checkInvoice } from "@/lib/rules/invoice";
 import { alertStaff, deliverSoon, queueEmail } from "@/lib/email/outbox";
 import * as T from "@/lib/email/templates";
+import { requestConfirmations } from "@/lib/confirmations";
 
 export const runtime = "nodejs";
 
@@ -59,6 +60,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ token: 
   if (provider.contact_email) {
     await queueEmail({ to: provider.contact_email, template: "invoice_received", email: T.invoiceReceived({ name: provider.contact_name || "", month, total: result.totalCents, id: Number(invoiceId) }), dedupeKey: `invoice:${invoiceId}:received`, related: { table: "invoices", id: Number(invoiceId) } });
   }
+  await requestConfirmations(Number(invoiceId), provider.name, month);
   await alertStaff(`Invoice #${invoiceId} from ${provider.name}`, [["Month", month], ["Total", `$${(result.totalCents / 100).toFixed(2)}`], ["Sessions", String(result.lines.length)]], `/admin/invoices/${invoiceId}`, `alert:invoice:${invoiceId}`);
   deliverSoon();
   return Response.json({ ok: true, id: invoiceId, totalCents: result.totalCents });

@@ -40,7 +40,7 @@ function boroughGuide(
           "Join the interest list on our [families page](/families). It takes two minutes.",
           "In spring 2027, apply and pick an [approved tutoring provider](/tutors) near you.",
           "We send a secure link to confirm your income.",
-          "First awards go out in August 2027, and tutoring starts in September.",
+          "First awards are planned for August 2027, with tutoring planned to start in September.",
         ],
       },
     ],
@@ -159,7 +159,7 @@ const guides: Guide[] = [
       },
       {
         h: "How it fits with your return",
-        p: ["The credit from Form 8525 flows to your Form 1040 and lowers your federal income tax dollar for dollar, up to $1,700 per person. Married couples filing jointly can each claim up to $1,700. Most tax software handles the form once you enter the SGO and donor number."],
+        p: ["The credit from Form 8525 flows to your Form 1040 and lowers your federal income tax dollar for dollar, up to $1,700 per person, as long as you owe at least that much. The credit cannot be refunded, but any unused amount can be carried forward for up to five years. Married couples filing jointly can each claim up to $1,700. Most tax software handles the form once you enter the SGO and donor number."],
       },
       {
         h: "If you gave to more than one SGO",
@@ -176,7 +176,7 @@ const guides: Guide[] = [
     title: "Tax Credit vs. Charitable Deduction: Why $1,700 Can Cost $0",
     description: "A deduction saves you a fraction of a gift. The scholarship tax credit gives back every dollar, up to $1,700. Side-by-side examples.",
     h1: "Tax credit vs. charitable deduction",
-    intro: "Most charitable gifts are deductions: they lower your taxable income, so they save you a fraction of the gift. The scholarship tax credit is different. It comes straight off your tax bill, dollar for dollar.",
+    intro: "Most charitable gifts are deductions: they lower your taxable income, so they save you a fraction of the gift. The scholarship tax credit is different. It comes straight off your tax bill, dollar for dollar, as long as you owe at least that much in federal income tax.",
     sections: [
       {
         h: "Side by side, for a $1,700 gift",
@@ -214,7 +214,6 @@ const guides: Guide[] = [
       {
         h: "Who this is for",
         ul: [
-          "New Jersey and Connecticut commuters who work in the city.",
           "Graduates of NYC public schools who live somewhere else now.",
           "Family members of NYC kids anywhere in the country.",
         ],
@@ -294,7 +293,7 @@ const guides: Guide[] = [
         ol: [
           "Now: join the interest list on our [families page](/families).",
           "Spring 2027: apply and pick an [approved provider](/tutors).",
-          "August 2027: first awards go out. Tutoring starts in September.",
+          "August 2027 (planned): first awards go out. Tutoring is planned to start in September.",
           "During the school year: more students are funded from the waitlist as gifts come in.",
         ],
       },

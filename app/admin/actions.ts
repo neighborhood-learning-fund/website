@@ -9,6 +9,7 @@ import { queueEmail, sendQueued, unsubscribeUrl, deliverSoon } from "@/lib/email
 import * as T from "@/lib/email/templates";
 import { appRef } from "@/lib/notify";
 import { newToken } from "@/lib/security";
+import { invoiceFullyConfirmed } from "@/lib/confirmations";
 import { supabaseAdmin } from "@/lib/supabase";
 import { BOROUGHS } from "@/lib/programs";
 import { dateShort, toCents } from "@/lib/format";
@@ -339,6 +340,8 @@ export async function reviewInvoice(f: FormData) {
   if (decision === "approve") {
     if (inv.status !== "submitted") back(path, "err", "Only submitted invoices can be approved.");
     if (!bool(f, "checked")) back(path, "err", "Confirm you checked the sessions against the provider's attendance records.");
+    const conf = await invoiceFullyConfirmed(invId);
+    if (!conf.ok) back(path, "err", conf.disputed ? "A family reported a problem with these sessions. Resolve it or reject the invoice." : `Waiting on ${conf.pending} family confirmation${conf.pending === 1 ? "" : "s"}. Every family must confirm before approval.`);
     await db().from("invoices").update({ status: "approved", reviewed_by: staff, reviewed_at: now() }).eq("id", invId).eq("status", "submitted");
     if (p.contact_email) await queueEmail({ to: p.contact_email, template: "invoice_approved", email: T.invoiceApproved({ name: p.contact_name || "", total: inv.total_cents, id: invId }), dedupeKey: `invoice:${invId}:approved`, related: { table: "invoices", id: invId } });
     await audit(staff, "approved_invoice", "invoices", invId, { total_cents: inv.total_cents });
@@ -362,10 +365,13 @@ export async function reviewInvoice(f: FormData) {
     const paidOn = str(f, "paid_on", 10);
     if (!ref) back(path, "err", "Enter the bank confirmation or check number.");
     if (!/^\d{4}-\d{2}-\d{2}$/.test(paidOn)) back(path, "err", "Enter the date it was paid.");
-    if (inv.total_cents > 500000 && !str(f, "second_officer")) back(path, "err", "Payments over $5,000 need a second officer's approval. Enter their name.");
-    await db().from("invoices").update({ status: "paid", paid_at: new Date(paidOn + "T12:00:00-05:00").toISOString(), payment_reference: ref, paid_by: [staff, str(f, "second_officer", 80)].filter(Boolean).join(" + ") }).eq("id", invId).eq("status", "approved");
+    const { count: priorPaid } = await db().from("invoices").select("id", { count: "exact", head: true }).eq("provider_id", inv.provider_id).eq("status", "paid");
+    const second = str(f, "second_officer", 80);
+    if ((inv.total_cents > 200000 || !priorPaid) && !second) back(path, "err", "Payments over $2,000, and the first payment to any provider, need a second officer's approval. Enter their name.");
+    if (second && second.toLowerCase() === staff.toLowerCase()) back(path, "err", "The second officer must be a different person.");
+    await db().from("invoices").update({ status: "paid", paid_at: new Date(paidOn + "T12:00:00-05:00").toISOString(), payment_reference: ref, paid_by: [staff, second].filter(Boolean).join(" + ") }).eq("id", invId).eq("status", "approved");
     if (p.contact_email) await queueEmail({ to: p.contact_email, template: "invoice_paid", email: T.invoicePaid({ name: p.contact_name || "", id: invId, total: inv.total_cents, reference: ref }), dedupeKey: `invoice:${invId}:paid`, related: { table: "invoices", id: invId } });
-    await audit(staff, "recorded_invoice_payment", "invoices", invId, { reference: ref, paid_on: paidOn, second_officer: str(f, "second_officer", 80) || null });
+    await audit(staff, "recorded_invoice_payment", "invoices", invId, { reference: ref, paid_on: paidOn, second_officer: second || null });
     deliverSoon();
     back(path, "ok", "Payment recorded.");
   }
@@ -470,4 +476,26 @@ export async function outboxAction(f: FormData) {
   else back("/admin/email", "err", "Unknown action.");
   await audit(staff, `email_${act}`, "email_outbox", mid);
   back("/admin/email", "ok", act === "cancel" ? "Cancelled." : "Queued again.");
+}
+
+// Staff record a family's written confirmation (for example an email reply) when the family didn't use the link.
+export async function recordSessionConfirmation(f: FormData) {
+  const staff = await staffOrThrow();
+  const invId = id(f);
+  const awardId = id(f, "award_id");
+  const path = `/admin/invoices/${invId}`;
+  const decision = str(f, "decision", 20);
+  const note = str(f, "staff_note", 500);
+  if (decision !== "confirmed" && decision !== "disputed") back(path, "err", "Unknown decision.");
+  if (!note) back(path, "err", "Say where the family's written answer is (for example: email from the parent on 3/4).");
+  const { inv } = await loadInvoice(invId);
+  if (inv.status !== "submitted") back(path, "err", "This invoice is no longer waiting for review.");
+  const { data: existing } = await db().from("session_confirmations").select("id").eq("invoice_id", invId).eq("award_id", awardId).maybeSingle();
+  if (existing) {
+    await db().from("session_confirmations").update({ status: decision, method: "staff_recorded", staff_note: note, recorded_by: staff, responded_at: now() }).eq("id", existing.id);
+  } else {
+    await db().from("session_confirmations").insert({ invoice_id: invId, award_id: awardId, token_hash: newToken().hash, status: decision, method: "staff_recorded", staff_note: note, recorded_by: staff, responded_at: now() });
+  }
+  await audit(staff, "recorded_session_confirmation", "invoices", invId, { award_id: awardId, decision, note });
+  back(path, "ok", "Recorded.");
 }

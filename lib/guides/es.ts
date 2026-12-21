@@ -35,7 +35,7 @@ function boroughGuide(slug: string, borough: Guide["borough"] & string, intro: s
           "Inscríbase en la lista de interés en nuestra [página para familias](/families). Toma dos minutos (el formulario está en inglés; indique \"Spanish\" como idioma preferido).",
           "En la primavera de 2027, solicite y elija un [proveedor de tutoría aprobado](/tutors) cerca de usted.",
           "Le enviamos un enlace seguro para confirmar sus ingresos.",
-          "Las primeras becas se otorgan en agosto de 2027 y la tutoría empieza en septiembre.",
+          "Las primeras becas están previstas para agosto de 2027 y la tutoría para septiembre.",
         ],
       },
     ],
@@ -209,7 +209,6 @@ const guides: Guide[] = [
       {
         h: "Para quién es esto",
         ul: [
-          "Personas de Nueva Jersey y Connecticut que trabajan en la ciudad.",
           "Graduados de escuelas públicas de la ciudad que ahora viven en otro lugar.",
           "Familiares de niños de la ciudad, en cualquier parte del país.",
         ],
@@ -289,7 +288,7 @@ const guides: Guide[] = [
         ol: [
           "Ahora: inscríbase en la lista de interés en nuestra [página para familias](/families).",
           "Primavera de 2027: solicite y elija un [proveedor aprobado](/tutors).",
-          "Agosto de 2027: se otorgan las primeras becas. La tutoría empieza en septiembre.",
+          "Agosto de 2027 (previsto): se otorgan las primeras becas. La tutoría está prevista para septiembre.",
           "Durante el año escolar: se financian más estudiantes de la lista de espera a medida que llegan donaciones.",
         ],
       },

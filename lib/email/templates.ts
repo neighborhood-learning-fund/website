@@ -136,6 +136,7 @@ export const providerApproved = (x: { name: string; business: string; portal: st
 export const invoiceReceived = (x: { name: string; month: string; total: number; id: number }) =>
   render(`Invoice #${x.id} received`, hi(x.name), [
     { p: `We received your invoice #${x.id} for ${x.month}, totaling ${money(x.total)}. We'll review it and email you when it's approved.` },
+    { p: "We also ask each student's parent or guardian to confirm the sessions took place. We approve the invoice once every family has confirmed." },
     signoff,
   ]);
 
@@ -160,6 +161,15 @@ export const invoicePaid = (x: { name: string; id: number; total: number; refere
     signoff,
   ]);
 
+export const sessionConfirmRequest = (x: { name: string; student: string; provider: string; month: string; sessions: { date: string; hours: number }[]; link: string }) =>
+  render(`Please confirm ${x.student}'s tutoring sessions`, hi(x.name), [
+    { p: `${x.provider} billed us for these tutoring sessions with ${x.student} in ${x.month}. Before we pay them, please tell us whether they took place.` },
+    { rows: x.sessions.map((s) => [s.date, `${s.hours} hour${s.hours === 1 ? "" : "s"}`] as [string, string]) },
+    { button: { href: x.link, label: "Confirm or report a problem" } },
+    { small: "This takes less than a minute. If anything is wrong, choose \"Something is wrong\" and tell us what. Your scholarship is not affected by your answer." },
+    signoff,
+  ]);
+
 /* ---------- Donors ---------- */
 
 export const waitlistConfirm = (x: { unsubscribe: string }) =>
@@ -172,7 +182,7 @@ export const waitlistConfirm = (x: { unsubscribe: string }) =>
 export const launchAnnouncement = (x: { unsubscribe: string; year: number }) =>
   render("Donations are open", "Hi,", [
     { p: `You asked us to let you know: ${org.name} is now accepting gifts that qualify for the federal scholarship tax credit for ${x.year}.` },
-    { p: `Give up to ${money(170000)} and you may claim it back dollar for dollar on your federal return. Your gift funds tutoring scholarships for NYC students.` },
+    { p: `Give up to ${money(170000)} and you may claim it back dollar for dollar on your federal return, if you owe at least that much in federal income tax. Your gift funds tutoring scholarships for NYC students.` },
     { button: { href: `${siteUrl()}/donate`, label: "Give now" } },
     { small: "This is the one email you signed up for. You won't hear from us again unless you give." },
     { small: nyDisclosure },

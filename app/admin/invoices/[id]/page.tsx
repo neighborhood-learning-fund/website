@@ -4,7 +4,7 @@ import { requireStaff } from "@/lib/admin";
 import { AdminShell, Pill, label, readFlash, toneFor } from "@/components/admin/AdminShell";
 import { supabaseAdmin } from "@/lib/supabase";
 import { dateTime, dollars } from "@/lib/format";
-import { reviewInvoice } from "../../actions";
+import { recordSessionConfirmation, reviewInvoice } from "../../actions";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Invoice", robots: { index: false, follow: false } };
@@ -21,6 +21,16 @@ export default async function InvoiceDetail({ params, searchParams }: { params: 
   const awardIds = Array.from(new Set((lines || []).map((l) => l.award_id)));
   const { data: balances } = await db.from("award_balances").select("*").in("award_id", awardIds.length ? awardIds : [0]);
   const today = new Date().toISOString().slice(0, 10);
+  const { data: confs } = await db.from("session_confirmations").select("award_id, status, method, family_note, staff_note, recorded_by, responded_at").eq("invoice_id", invId);
+  const confBy = new Map((confs || []).map((c) => [c.award_id as number, c]));
+  const students = new Map<number, { name: string; app: number }>();
+  for (const l of lines || []) {
+    const aw = Array.isArray(l.awards) ? l.awards[0] : l.awards;
+    students.set(l.award_id, { name: aw?.student_first_name || `award #${l.award_id}`, app: aw?.application_id });
+  }
+  const allConfirmed = students.size > 0 && [...students.keys()].every((a) => confBy.get(a)?.status === "confirmed");
+  const { count: priorPaid } = await db.from("invoices").select("id", { count: "exact", head: true }).eq("provider_id", p.id).eq("status", "paid");
+  const needsSecond = inv.total_cents > 200000 || !priorPaid;
 
   return (
     <AdminShell staff={staff} active="/admin/invoices" title={`Invoice #${invId} · ${p.name}`} flash={flash}>
@@ -52,13 +62,42 @@ export default async function InvoiceDetail({ params, searchParams }: { params: 
         <tbody>{(balances || []).map((b) => <tr key={b.award_id}><td>#{b.award_id}</td><td>{dollars(b.amount_cents)}</td><td>{dollars(b.committed_cents)}</td><td>{dollars(b.paid_cents)}</td><td>{b.remaining_cents < 0 ? <Pill tone="red">{dollars(b.remaining_cents)}</Pill> : dollars(b.remaining_cents)}</td></tr>)}</tbody>
       </table></div>
 
+      <h2>Family confirmations</h2>
+      <p className="small muted" style={{ marginTop: -8 }}>Each family gets an email asking whether the sessions happened. The invoice can be approved only when every family has confirmed.</p>
+      <div className="table-wrap"><table className="data-table">
+        <thead><tr><th>Student</th><th>Status</th><th>How</th><th>Note</th>{inv.status === "submitted" && <th>Record a written answer</th>}</tr></thead>
+        <tbody>{[...students.entries()].map(([awardId, s]) => {
+          const c = confBy.get(awardId);
+          const st = c?.status || "pending";
+          return (
+            <tr key={awardId}>
+              <td><Link href={`/admin/applications/${s.app}`}>{s.name}</Link> <span className="small muted">award #{awardId}</span></td>
+              <td><Pill tone={st === "confirmed" ? "green" : st === "disputed" ? "red" : "yellow"}>{label(st)}</Pill></td>
+              <td className="small">{c?.method === "family_link" ? `Family, ${dateTime(c.responded_at)}` : c?.method === "staff_recorded" ? `${c.recorded_by}, ${dateTime(c.responded_at)}` : "–"}</td>
+              <td className="small">{c?.family_note || c?.staff_note || "–"}</td>
+              {inv.status === "submitted" && (
+                <td>
+                  <form action={recordSessionConfirmation} className="mini-form">
+                    <input type="hidden" name="id" value={invId} /><input type="hidden" name="award_id" value={awardId} />
+                    <input name="staff_note" placeholder="Where is the written answer?" />
+                    <button name="decision" value="confirmed" className="btn secondary small-btn">Confirmed</button>
+                    <button name="decision" value="disputed" className="btn secondary small-btn">Problem</button>
+                  </form>
+                </td>
+              )}
+            </tr>
+          );
+        })}</tbody>
+      </table></div>
+
       {inv.status === "submitted" && (
         <div className="grid-2" style={{ marginTop: 24 }}>
           <form action={reviewInvoice} className="card stack">
             <input type="hidden" name="id" value={invId} /><input type="hidden" name="decision" value="approve" />
             <strong>Approve for payment</strong>
-            <label className="check small"><input type="checkbox" name="checked" /> I checked these sessions against the provider&apos;s attendance log (and, for a sample, with the family).</label>
-            <div><button className="btn small-btn">Approve</button></div>
+            <label className="check small"><input type="checkbox" name="checked" /> I checked these sessions against the provider&apos;s attendance log.</label>
+            {!allConfirmed && <p className="small" style={{ margin: 0 }}>Waiting on family confirmations above.</p>}
+            <div><button className="btn small-btn" disabled={!allConfirmed}>Approve</button></div>
           </form>
           <form action={reviewInvoice} className="card stack">
             <input type="hidden" name="id" value={invId} />
@@ -77,7 +116,7 @@ export default async function InvoiceDetail({ params, searchParams }: { params: 
           <div className="mini-form">
             <label>Paid on<input type="date" name="paid_on" defaultValue={today} required /></label>
             <label>Bank confirmation or check number<input name="reference" required /></label>
-            {inv.total_cents > 500000 && <label>Second officer approving (over $5,000)<input name="second_officer" required /></label>}
+            {needsSecond && <label>Second officer approving ({inv.total_cents > 200000 ? "over $2,000" : "first payment to this provider"})<input name="second_officer" required /></label>}
           </div>
           <div><button className="btn small-btn">Record payment</button></div>
         </form>
