@@ -69,7 +69,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "How much goes to overhead?",
-    a: "No more than 10 percent of our income, by law. We keep tax-credit gifts in a separate account and publish our numbers every year.",
+    a: "Very little. Nobody is paid in 2027: our founders and directors are volunteers. We expect running costs (filing fees, software, payment processing and an outside accountant's review) to be about 3 percent of what we raise in 2027. The law caps running costs at 10 percent, but that is a ceiling, not something anyone takes. Interest earned on the account goes to scholarships too. We keep tax-credit gifts in a separate account and publish our numbers every year.",
   },
 ];
 
