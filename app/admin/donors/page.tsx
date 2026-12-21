@@ -2,7 +2,7 @@ import { requireStaff } from "@/lib/admin";
 import { AdminShell, Empty, Pill, label, readFlash, toneFor } from "@/components/admin/AdminShell";
 import { supabaseAdmin } from "@/lib/supabase";
 import { dateShort, dollars } from "@/lib/format";
-import { donationsOpen } from "@/lib/config";
+import { donationGate, MIN_SCHOOLS } from "@/lib/gate";
 import { DONOR_NUMBER_FORMAT_READY } from "@/lib/donorNumber";
 import { generateAcknowledgments, queueLaunchAnnouncement, requeueReceipt } from "../actions";
 
@@ -20,7 +20,8 @@ export default async function Donors({ searchParams }: { searchParams: Promise<R
     db.from("waitlist").select("*", { count: "exact", head: true }).not("unsubscribed_at", "is", null),
     db.from("acknowledgments").select("tax_year, total_cents"),
   ]);
-  const open = donationsOpen();
+  const gate = await donationGate();
+  const open = gate.accepting;
   const thisYear = new Date().getFullYear();
   const ackYear = new Date().getMonth() === 0 ? thisYear - 1 : thisYear;
   const ackSummary = new Map<number, { n: number; cents: number }>();
@@ -64,7 +65,7 @@ export default async function Donors({ searchParams }: { searchParams: Promise<R
 
       <h2>Waitlist ({waitTotal ?? 0} subscribed, {unsubscribed ?? 0} unsubscribed)</h2>
       <div className="card stack">
-        <p className="small" style={{ margin: 0 }}>When donations open, send the one launch email everyone on the list asked for. {open ? "Donations are open." : "Locked until donations are open (New York listing, CHAR410 filed, DONATIONS_OPEN on)."}</p>
+        <p className="small" style={{ margin: 0 }}>When donations open, send the one launch email everyone on the list asked for. {open ? "Donations are open." : !gate.switchOn ? "Locked until donations are open (New York listing, CHAR410 filed, DONATIONS_OPEN on)." : `Locked until enough families are confirmed: ${gate.students} of ${gate.minStudents} eligible students, ${gate.schools} of ${MIN_SCHOOLS}+ schools.`}</p>
         <form action={queueLaunchAnnouncement} className="mini-form">
           <label>Type EMAIL THE WAITLIST to confirm<input name="confirm" autoComplete="off" disabled={!open} /></label>
           <button className="btn small-btn" disabled={!open}>Queue launch email</button>

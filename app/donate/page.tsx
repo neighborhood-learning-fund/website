@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { DonateForm, WaitlistForm } from "@/components/Forms";
-import { donationsOpen, org, statusText } from "@/lib/config";
+import { org, statusText } from "@/lib/config";
+import { donationGate } from "@/lib/gate";
 
 export const metadata = {
   title: "Give",
@@ -8,8 +9,12 @@ export const metadata = {
   alternates: { canonical: "/donate" },
 };
 
-export default function DonatePage() {
-  const open = donationsOpen();
+// Checked on every visit: whether enough families are confirmed for gifts to open.
+export const dynamic = "force-dynamic";
+
+export default async function DonatePage() {
+  const gate = await donationGate();
+  const open = gate.accepting;
   return (
     <section className="section">
       <div className="wrap grid-2" style={{ alignItems: "start", gap: 56 }}>
@@ -40,11 +45,19 @@ export default function DonatePage() {
           ) : (
             <>
               <h3>Donations open soon</h3>
-              <p className="muted">
-                {statusText().listLine}
-                Gifts only qualify for the credit once we&apos;re on the published list, expected by February 15,
-                2027. Leave your email and we&apos;ll let you know the day giving opens.
-              </p>
+              {gate.switchOn ? (
+                <p className="muted">
+                  We&apos;re on New York&apos;s approved list. We open giving once our first families are confirmed for
+                  tutoring, so every gift goes to a student who&apos;s ready to start. Leave your email and we&apos;ll let
+                  you know the day giving opens.
+                </p>
+              ) : (
+                <p className="muted">
+                  {statusText().listLine}
+                  Gifts only qualify for the credit once we&apos;re on the published list, expected by February 15,
+                  2027. Leave your email and we&apos;ll let you know the day giving opens.
+                </p>
+              )}
               <WaitlistForm />
             </>
           )}

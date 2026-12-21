@@ -2,7 +2,8 @@ import Link from "next/link";
 import { requireStaff } from "@/lib/admin";
 import { AdminShell, readFlash } from "@/components/admin/AdminShell";
 import { supabaseAdmin } from "@/lib/supabase";
-import { orgStatus, donationsOpen, familyApplicationsOpen } from "@/lib/config";
+import { orgStatus, familyApplicationsOpen } from "@/lib/config";
+import { donationGate, MIN_SCHOOLS } from "@/lib/gate";
 import { sendingStatus } from "@/lib/email/outbox";
 import { dollars } from "@/lib/format";
 
@@ -19,6 +20,7 @@ async function count(table: string, filter?: (q: any) => any) {
 export default async function Overview({ searchParams }: { searchParams: Promise<Record<string, string>> }) {
   const staff = await requireStaff("/admin");
   const flash = await readFlash(searchParams);
+  const gate = await donationGate();
   const [newFamilies, newApps, docsIn, eligible, proposed, lettersPending, newProviders, invoicesIn, toPay, queued, failed, waitlist, donors] = await Promise.all([
     count("family_interest", (q) => q.eq("status", "new")),
     count("family_applications", (q) => q.eq("status", "submitted")),
@@ -70,7 +72,8 @@ export default async function Overview({ searchParams }: { searchParams: Promise
           <h3>Switches</h3>
           <dl className="kv">
             <dt>Organization status</dt><dd>{orgStatus()}</dd>
-            <dt>Donations</dt><dd>{donationsOpen() ? "Open" : "Closed (waitlist only)"}</dd>
+            <dt>Donations</dt><dd>{gate.accepting ? "Open" : !gate.switchOn ? "Closed (waitlist only)" : "Closed until enough families are confirmed"}</dd>
+            <dt>Donation gate</dt><dd>{gate.students} of {gate.minStudents} eligible students · {gate.schools} school{gate.schools === 1 ? "" : "s"} (need {MIN_SCHOOLS}+){gate.ready ? " · met" : ""}{gate.error ? " · couldn't load" : ""}</dd>
             <dt>Family applications</dt><dd>{familyApplicationsOpen() ? "Open" : "Closed (interest list only)"}</dd>
             <dt>Email</dt><dd>{sending.enabled ? "Sending" : "Safe mode (queued only)"}</dd>
           </dl>

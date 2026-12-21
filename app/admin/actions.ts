@@ -11,6 +11,7 @@ import { appRef } from "@/lib/notify";
 import { newToken } from "@/lib/security";
 import { invoiceFullyConfirmed } from "@/lib/confirmations";
 import { fundsForAwards } from "@/lib/funds";
+import { familyReadiness, MIN_SCHOOLS } from "@/lib/gate";
 import { supabaseAdmin } from "@/lib/supabase";
 import { BOROUGHS } from "@/lib/programs";
 import { dateShort, toCents } from "@/lib/format";
@@ -452,6 +453,8 @@ export async function requeueReceipt(f: FormData) {
 export async function queueLaunchAnnouncement(f: FormData) {
   const staff = await staffOrThrow();
   if (!donationsOpen()) back("/admin/donors", "err", "Donations aren't open yet. This unlocks only after New York lists the fund, CHAR410 is filed, and DONATIONS_OPEN is turned on.");
+  const gate = await familyReadiness();
+  if (!gate.ready) back("/admin/donors", "err", `Not enough confirmed families yet: ${gate.students} of ${gate.minStudents} eligible students, at ${gate.schools} school${gate.schools === 1 ? "" : "s"} (need ${MIN_SCHOOLS}+). Donations stay closed until then.`);
   if (str(f, "confirm", 40) !== "EMAIL THE WAITLIST") back("/admin/donors", "err", "Type EMAIL THE WAITLIST to confirm.");
   const year = new Date().getFullYear();
   const { data: rows } = await db().from("waitlist").select("email").is("unsubscribed_at", null).is("launch_notified_at", null);

@@ -8,7 +8,7 @@ export function StatusBanner() {
       <div className="banner">
         <div className="wrap">
           {org.name} is an approved New York scholarship granting organization for 2027.{" "}
-          <Link href="/donate">Give today</Link>
+          <Link href="/donate">How to give</Link>
         </div>
       </div>
     );
@@ -16,7 +16,7 @@ export function StatusBanner() {
   return (
     <div className="banner">
       <div className="wrap">
-        {statusText().listLine} Donations open once the state publishes its list. <Link href="/donate">Get notified</Link>
+        {statusText().listLine} Donations open once we&apos;re on the state&apos;s list and our first families are confirmed. <Link href="/donate">Get notified</Link>
       </div>
     </div>
   );

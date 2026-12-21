@@ -1,6 +1,7 @@
 import { logSignup } from "@/lib/ab";
 import Stripe from "stripe";
-import { donationsOpen, org, siteUrl } from "@/lib/config";
+import { org, siteUrl } from "@/lib/config";
+import { donationGate } from "@/lib/gate";
 
 export const runtime = "nodejs";
 
@@ -14,8 +15,12 @@ type Body = {
 };
 
 export async function POST(req: Request) {
-  if (!donationsOpen()) {
+  const gate = await donationGate();
+  if (!gate.switchOn) {
     return Response.json({ error: "Donations open once New York publishes its approved list." }, { status: 403 });
+  }
+  if (!gate.ready) {
+    return Response.json({ error: "Donations open once our first families are confirmed for tutoring. Join the waitlist and we'll email you." }, { status: 403 });
   }
 
   let body: Body;
