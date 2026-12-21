@@ -3,6 +3,7 @@ import { supabaseAdmin } from "@/lib/supabase";
 import { formatDonorNumber } from "@/lib/donorNumber";
 import { org } from "@/lib/config";
 import { queueReceipt } from "@/lib/notify";
+import { alertStaff } from "@/lib/email/outbox";
 
 export const runtime = "nodejs";
 
@@ -10,6 +11,8 @@ export const runtime = "nodejs";
 //   checkout.session.completed
 //   checkout.session.async_payment_succeeded   (bank transfers settle a few days later)
 //   checkout.session.async_payment_failed
+//   charge.refunded                           (refunds made in the Stripe dashboard)
+
 export async function POST(req: Request) {
   const key = process.env.STRIPE_SECRET_KEY;
   const secret = process.env.STRIPE_WEBHOOK_SECRET;
@@ -61,38 +64,64 @@ export async function POST(req: Request) {
     }
 
     const paid = s.payment_status === "paid";
-    const { data: saved } = await db.from("donations").upsert(
-      {
-        donor_id: donorId,
-        stripe_session_id: s.id,
-        stripe_payment_intent: typeof s.payment_intent === "string" ? s.payment_intent : null,
-        amount_cents: s.amount_total ?? 0,
-        payment_method: s.payment_method_types?.[0] ?? null,
-        status: paid ? "paid" : "pending",
-        tax_year: Number(m.tax_year),
-        intends_credit: m.intends_credit === "true",
-        no_designation: m.no_designation === "true",
-        paid_at: paid ? new Date().toISOString() : null,
-      },
-      { onConflict: "stripe_session_id" }
-    ).select("id").single();
-    if (paid && saved) await queueReceipt(saved.id);
+    // Stripe can resend this event or deliver it after a bank transfer has already cleared (or been refunded),
+    // so never move an existing gift backward: only pending -> paid.
+    const { data: prior } = await db.from("donations").select("id, status").eq("stripe_session_id", s.id).maybeSingle();
+    if (prior) {
+      if (prior.status === "pending" && paid) {
+        await db.from("donations").update({ status: "paid", paid_at: new Date().toISOString() }).eq("id", prior.id).eq("status", "pending");
+      }
+      if (paid || prior.status === "paid") await queueReceipt(prior.id);
+      return new Response("ok");
+    }
+    const { data: saved, error: insErr } = await db.from("donations").insert({
+      donor_id: donorId,
+      stripe_session_id: s.id,
+      stripe_payment_intent: typeof s.payment_intent === "string" ? s.payment_intent : null,
+      amount_cents: s.amount_total ?? 0,
+      payment_method: s.payment_method_types?.[0] ?? null,
+      status: paid ? "paid" : "pending",
+      tax_year: Number(m.tax_year),
+      intends_credit: m.intends_credit === "true",
+      no_designation: m.no_designation === "true",
+      paid_at: paid ? new Date().toISOString() : null,
+    }).select("id").single();
+    if (insErr || !saved) return new Response("Donation insert failed", { status: 500 });   // Stripe retries
+    if (paid) await queueReceipt(saved.id);
   }
 
   if (event.type === "checkout.session.async_payment_succeeded") {
     const s = event.data.object as Stripe.Checkout.Session;
-    const { data: saved } = await db
-      .from("donations")
-      .update({ status: "paid", paid_at: new Date().toISOString(), payment_method: "us_bank_account" })
-      .eq("stripe_session_id", s.id)
-      .select("id")
-      .maybeSingle();
-    if (saved) await queueReceipt(saved.id);
+    const { data: row } = await db.from("donations").select("id, status").eq("stripe_session_id", s.id).maybeSingle();
+    if (!row) return new Response("Donation not recorded yet", { status: 500 });   // Stripe retries after "completed" arrives
+    if (row.status === "pending") {
+      await db.from("donations").update({ status: "paid", paid_at: new Date().toISOString(), payment_method: "us_bank_account" }).eq("id", row.id).eq("status", "pending");
+    }
+    if (row.status === "pending" || row.status === "paid") await queueReceipt(row.id);
   }
 
   if (event.type === "checkout.session.async_payment_failed") {
     const s = event.data.object as Stripe.Checkout.Session;
-    await db.from("donations").update({ status: "failed" }).eq("stripe_session_id", s.id);
+    await db.from("donations").update({ status: "failed" }).eq("stripe_session_id", s.id).eq("status", "pending");
+  }
+
+  // A refund made in the Stripe dashboard. Full refunds are marked refunded, so they drop out of
+  // year-end acknowledgments and the 90 percent test. Partial refunds are flagged for staff to handle.
+  if (event.type === "charge.refunded") {
+    const c = event.data.object as Stripe.Charge;
+    const pi = typeof c.payment_intent === "string" ? c.payment_intent : c.payment_intent?.id;
+    if (pi) {
+      const { data: row } = await db.from("donations").select("id, amount_cents, status, tax_year").eq("stripe_payment_intent", pi).maybeSingle();
+      if (row) {
+        const full = c.amount_refunded >= c.amount;
+        if (full) await db.from("donations").update({ status: "refunded" }).eq("id", row.id);
+        await alertStaff(full ? "A gift was refunded" : "A gift was partly refunded: update its records", [
+          ["Gift", `#${row.id}, tax year ${row.tax_year}`],
+          ["Amount", `$${(row.amount_cents / 100).toFixed(2)}`],
+          ["Refunded", `$${(c.amount_refunded / 100).toFixed(2)}`],
+        ], "/admin/donors", `alert:refund:${c.id}:${c.amount_refunded}`);
+      }
+    }
   }
 
   return new Response("ok");

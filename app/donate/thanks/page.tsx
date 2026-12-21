@@ -10,8 +10,8 @@ export default function Thanks() {
         <div className="eyebrow">Thank you</div>
         <h1>Your gift is on its way to a tutor.</h1>
         <p className="lede">
-          Stripe will email your receipt now. Bank transfers take a few business days to clear. By January 31 we&apos;ll
-          send your year-end acknowledgment with your donor number for IRS Form 8525.
+          We&apos;ll email your receipt as soon as your payment goes through. Bank transfers take a few business days
+          to clear. By January 31 we&apos;ll send your year-end acknowledgment with your donor number for IRS Form 8525.
         </p>
         <p className="muted">
           Married? Your spouse can give separately under their own name to receive their own donor number.

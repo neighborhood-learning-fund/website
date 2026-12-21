@@ -43,7 +43,8 @@ export async function POST(req: Request) {
   const key = process.env.STRIPE_SECRET_KEY;
   if (!key) return Response.json({ error: "Payments are not configured." }, { status: 500 });
   const stripe = new Stripe(key);
-  const taxYear = new Date().getFullYear();
+  // Tax year in New York time, so a gift at 11 p.m. on December 31 counts for that year (the server runs on UTC).
+  const taxYear = Number(new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" }).slice(0, 4));
 
   const session = await stripe.checkout.sessions.create({
     mode: "payment",

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { requireStaff } from "@/lib/admin";
 import { AdminShell, Empty, Pill, label, readFlash, toneFor } from "@/components/admin/AdminShell";
+import { fundsForAwards } from "@/lib/funds";
 import { supabaseAdmin } from "@/lib/supabase";
 import { dateShort, dollars } from "@/lib/format";
 import { appRef } from "@/lib/notify";
@@ -14,18 +15,11 @@ export default async function Awards({ searchParams }: { searchParams: Promise<R
   const staff = await requireStaff("/admin/awards");
   const flash = await readFlash(searchParams);
   const db = supabaseAdmin();
-  const [{ data: apps }, { data: awards }, { data: donations }, { data: expenses }, { data: balances }] = await Promise.all([
+  const [{ data: apps }, { data: awards }, { contributions, spent, committed, available, paidOn }] = await Promise.all([
     db.from("family_applications").select("id, parent_name, students, status, verified_income, income_limit, prior_recipient, sibling_of_recipient, lottery_number, decision_notified_at").in("status", ["eligible", "waitlisted", "awarded"]),
     db.from("awards").select("*, providers(name)").neq("status", "cancelled").order("id"),
-    db.from("donations").select("amount_cents").eq("status", "paid"),
-    db.from("expenses").select("amount_cents"),
-    db.from("award_balances").select("award_id, paid_cents"),
+    fundsForAwards(),
   ]);
-  const paidOn = new Map((balances || []).map((b) => [b.award_id, b.paid_cents as number]));
-  const contributions = (donations || []).reduce((s, d) => s + d.amount_cents, 0);
-  const spent = (expenses || []).reduce((s, e) => s + e.amount_cents, 0);
-  const committed = (awards || []).reduce((s, a) => s + (a.status === "approved" || a.status === "active" ? a.amount_cents : a.status === "closed" ? paidOn.get(a.id) ?? 0 : 0), 0);
-  const available = contributions - spent - committed;
 
   const awardFor = (appId: number, idx: number) => awards?.find((a) => a.application_id === appId && a.student_index === idx);
   const candidates = (apps || []).flatMap((a) =>

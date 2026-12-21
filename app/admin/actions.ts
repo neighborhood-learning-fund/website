@@ -10,6 +10,7 @@ import * as T from "@/lib/email/templates";
 import { appRef } from "@/lib/notify";
 import { newToken } from "@/lib/security";
 import { invoiceFullyConfirmed } from "@/lib/confirmations";
+import { fundsForAwards } from "@/lib/funds";
 import { supabaseAdmin } from "@/lib/supabase";
 import { BOROUGHS } from "@/lib/programs";
 import { dateShort, toCents } from "@/lib/format";
@@ -185,11 +186,17 @@ export async function approveAwards(f: FormData) {
   const minutes = str(f, "committee_reference", 200);
   if (!ids.length) back("/admin/awards", "err", "Tick at least one award.");
   if (!minutes) back("/admin/awards", "err", "Enter the Scholarship Committee approval (meeting date or minutes reference).");
-  const { data: rows } = await db().from("awards").select("id, application_id, status, provider_id").in("id", ids);
+  const { data: rows } = await db().from("awards").select("id, application_id, status, provider_id, amount_cents").in("id", ids);
   const bad = (rows || []).filter((r) => r.status !== "proposed");
   if (bad.length) back("/admin/awards", "err", `Awards ${bad.map((b) => b.id).join(", ")} aren't in "proposed".`);
   const noProvider = (rows || []).filter((r) => !r.provider_id);
   if (noProvider.length) back("/admin/awards", "err", `Assign a provider before approving awards ${noProvider.map((b) => b.id).join(", ")}.`);
+  // Never promise money the fund doesn't have: the ticked awards must fit in what's available now.
+  const asking = (rows || []).reduce((s, r) => s + r.amount_cents, 0);
+  const { available } = await fundsForAwards();
+  if (asking > available) {
+    back("/admin/awards", "err", `These awards total $${(asking / 100).toLocaleString("en-US")} but only $${(Math.max(0, available) / 100).toLocaleString("en-US")} is available. Untick some, or wait for more gifts to clear.`);
+  }
   const { error } = await db().from("awards").update({ status: "approved", approved_by: `${staff} (committee: ${minutes})`, approved_at: now() }).in("id", ids);
   if (error) back("/admin/awards", "err", error.message);
   const apps = Array.from(new Set((rows || []).map((r) => r.application_id)));
@@ -220,7 +227,8 @@ export async function awardLetter(f: FormData) {
 export async function waitlistRemaining(_f: FormData) {
   const staff = await staffOrThrow();
   const { data: apps } = await db().from("family_applications").select("id").eq("status", "eligible");
-  const { data: withAwards } = await db().from("awards").select("application_id").in("status", ["proposed", "approved", "active"]);
+  // A proposed award that wasn't funded doesn't count: that family waits on the waitlist (the proposal stays, in case money comes in).
+  const { data: withAwards } = await db().from("awards").select("application_id").in("status", ["approved", "active"]);
   const has = new Set((withAwards || []).map((a) => a.application_id));
   const ids = (apps || []).map((a) => a.id).filter((x) => !has.has(x));
   if (!ids.length) back("/admin/awards", "ok", "No eligible applications left without an award.");
