@@ -392,3 +392,23 @@ fieldset.student { min-width: 0; }
 .upload-drop.over { border-color: var(--sky-deep); background: var(--sky-tint); }
 .file-list { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; }
 .file-list li { display: flex; justify-content: space-between; gap: 12px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; font-size: 0.93rem; }
+
+/* Compact page layout (families) */
+.section.tight { padding: 40px 0 56px; }
+.page-title.compact { font-size: clamp(1.9rem, 3.4vw, 2.5rem); margin-bottom: 0.35em; }
+.lede.compact { font-size: 1.08rem; margin-bottom: 14px; }
+.form.compact { gap: 12px; }
+.form.compact .field { gap: 4px; }
+.form.compact .field input, .form.compact .field textarea { padding: 10px 12px; }
+.form.compact .sel-trigger { padding: 8px 10px 8px 12px; }
+.form.compact .sel-chevron { width: 22px; height: 22px; padding: 3px; }
+.card.compact { padding: 22px 24px; }
+.card.compact h3 { font-size: 1.2rem; }
+.grade-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
+.msel-row { display: flex; align-items: center; gap: 10px; width: 100%; cursor: pointer; font-weight: 500; }
+.msel-row input { width: 16px; height: 16px; accent-color: var(--sky-deep); }
+.nyc-def { background: var(--sky-tint); border-radius: 14px; padding: 12px 16px; font-size: 0.95rem; color: var(--ink-2); margin: 0 0 16px; }
+.nyc-def strong { color: var(--ink); }
+.faq.compact details { padding: 12px 18px; margin-bottom: 8px; }
+.faq.compact summary { font-size: 1rem; }
+.link-btn { background: none; border: 0; padding: 0; font: inherit; color: var(--sky-deep); font-weight: 600; cursor: pointer; text-align: left; }

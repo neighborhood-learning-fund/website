@@ -155,3 +155,41 @@ export function Select({ id, value, onChange, options, placeholder = "Choose…"
 }
 
 export const opts = (items: readonly (string | number)[]): SelectOption[] => items.map((v) => ({ value: String(v), label: String(v) }));
+
+// Multi-choice dropdown: a button that opens a scrollable checklist. Uses the same styles as Select.
+export function MultiSelect({ id, value, onChange, options, placeholder = "Choose any…", ariaLabel }: {
+  id?: string; value: string[]; onChange: (v: string[]) => void; options: readonly string[]; placeholder?: string; ariaLabel?: string;
+}) {
+  const autoId = useId();
+  const triggerId = id || `msel-${autoId}`;
+  const [open, setOpen] = useState(false);
+  const wrap = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const close = (e: MouseEvent) => { if (wrap.current && !wrap.current.contains(e.target as Node)) setOpen(false); };
+    document.addEventListener("mousedown", close);
+    return () => document.removeEventListener("mousedown", close);
+  }, [open]);
+  const toggle = (o: string) => onChange(value.includes(o) ? value.filter((x) => x !== o) : [...value, o]);
+  const shown = options.filter((o) => value.includes(o));
+  const label = shown.length === 0 ? placeholder : shown.length <= 2 ? shown.join(", ") : `${shown.slice(0, 2).join(", ")} +${shown.length - 2}`;
+  return (
+    <div ref={wrap} className={`sel${open ? " open" : ""}`} onKeyDown={(e) => { if (e.key === "Escape") setOpen(false); }}>
+      <button id={triggerId} type="button" className="sel-trigger" aria-haspopup="listbox" aria-expanded={open} aria-label={ariaLabel} onClick={() => setOpen(!open)}>
+        <span className={`sel-value${shown.length ? "" : " placeholder"}`}>{label}</span>
+        <svg className="sel-chevron" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M4 6.25 8 10.25 12 6.25" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </button>
+      {open && (
+        <ul role="listbox" aria-multiselectable="true" className="sel-list">
+          {options.map((o) => (
+            <li key={o} role="option" aria-selected={value.includes(o)} className={`sel-opt${value.includes(o) ? " chosen" : ""}`}>
+              <label className="msel-row"><input type="checkbox" checked={value.includes(o)} onChange={() => toggle(o)} /> {o}</label>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}

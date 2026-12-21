@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { BOROUGHS, GRADE_BANDS, RATE_CAPS, SUBJECTS, formatsFor } from "@/lib/programs";
-import { Select, opts } from "./Select";
+import { BOROUGHS, GRADE_BANDS, GRADES, HELP_TYPES, LANGUAGES, RATE_CAPS, SUBJECTS, formatsFor, gradeLabel } from "@/lib/programs";
+import { MultiSelect, Select, opts } from "./Select";
 
 async function post(url: string, body: unknown): Promise<{ ok: boolean; data: any }> {
   const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
@@ -133,21 +133,25 @@ export function WaitlistForm() {
 
 /* ---------- Families ---------- */
 
-const SERVICES = ["Reading", "Math", "Science", "Writing", "Special needs support", "Homework help", "Test readiness"];
-
 export function FamilyForm() {
-  const [f, setF] = useState({ parentName: "", email: "", phone: "", county: "", children: "1", grades: "", schoolType: "Public", language: "English", notes: "" });
+  const [f, setF] = useState({ parentName: "", email: "", phone: "", county: "", children: "1", schoolType: "Public", language: "English", notes: "" });
+  const [grades, setGrades] = useState<string[]>([""]);
   const [services, setServices] = useState<string[]>([]);
+  const [showNote, setShowNote] = useState(false);
   const [state, setState] = useState<"idle" | "busy" | "done">("idle");
   const [err, setErr] = useState("");
-  const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
-    setF({ ...f, [k]: e.target.value });
+  const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setF({ ...f, [k]: e.target.value });
+  const setChildren = (v: string) => {
+    const n = Number(v);
+    setF({ ...f, children: v });
+    setGrades((g) => Array.from({ length: n }, (_, i) => g[i] ?? ""));
+  };
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setState("busy");
     setErr("");
-    const { ok, data } = await post("/api/families", { ...f, children: Number(f.children), services });
+    const { ok, data } = await post("/api/families", { ...f, children: Number(f.children), grades, services });
     if (ok) setState("done");
     else { setErr(data.error || "Please try again."); setState("idle"); }
   }
@@ -161,50 +165,57 @@ export function FamilyForm() {
     );
   }
   return (
-    <form className="form" onSubmit={submit}>
+    <form className="form compact" onSubmit={submit}>
       <div className="row-2">
-        <div className="field"><label htmlFor="pn">Parent or guardian name</label><input id="pn" required value={f.parentName} onChange={set("parentName")} /></div>
-        <div className="field"><label htmlFor="fe">Email</label><input id="fe" type="email" required value={f.email} onChange={set("email")} /></div>
-      </div>
-      <div className="row-2">
-        <div className="field"><label htmlFor="ph">Phone (optional)</label><input id="ph" value={f.phone} onChange={set("phone")} /></div>
-        <div className="field">
-          <label htmlFor="co">Borough</label>
-          <Select id="co" required value={f.county} onChange={(v) => setF({ ...f, county: v })} options={opts([...BOROUGHS, "Outside New York City"])} />
-        </div>
+        <div className="field"><label htmlFor="pn">Parent or guardian name</label><input id="pn" required autoComplete="name" value={f.parentName} onChange={set("parentName")} /></div>
+        <div className="field"><label htmlFor="fe">Email</label><input id="fe" type="email" required autoComplete="email" value={f.email} onChange={set("email")} /></div>
       </div>
       <div className="row-2">
         <div className="field">
-          <label htmlFor="ch">Number of children</label>
-          <Select id="ch" value={f.children} onChange={(v) => setF({ ...f, children: v })} options={opts(Array.from({ length: 8 }, (_, i) => i + 1))} />
+          <label htmlFor="co">Borough you live in</label>
+          <Select id="co" required value={f.county} onChange={(v) => setF({ ...f, county: v })}
+            options={[...opts(BOROUGHS), { value: "Outside New York City", label: "Outside New York City", hint: "Not eligible for 2027–28" }]} />
         </div>
-        <div className="field"><label htmlFor="gr">Grades (fall 2027)</label><input id="gr" placeholder="e.g. 3rd and 7th" value={f.grades} onChange={set("grades")} /></div>
+        <div className="field"><label htmlFor="ph">Phone (optional)</label><input id="ph" type="tel" autoComplete="tel" value={f.phone} onChange={set("phone")} /></div>
       </div>
       <div className="row-2">
+        <div className="field">
+          <label htmlFor="ch">Children applying</label>
+          <Select id="ch" value={f.children} onChange={setChildren} options={opts(Array.from({ length: 6 }, (_, i) => i + 1))} />
+        </div>
         <div className="field">
           <label htmlFor="st">School type</label>
           <Select id="st" value={f.schoolType} onChange={(v) => setF({ ...f, schoolType: v })} options={[{ value: "Public", label: "Public" }, { value: "Charter", label: "Charter" }, { value: "Private", label: "Private" }, { value: "Home", label: "Home school" }]} />
         </div>
-        <div className="field"><label htmlFor="la">Preferred language</label><input id="la" value={f.language} onChange={set("language")} /></div>
       </div>
       <div className="field">
-        <span className="legend">What help would be most useful?</span>
-        <div className="chips">
-          {SERVICES.map((s) => (
-            <label key={s} className="chip">
-              <input type="checkbox" checked={services.includes(s)}
-                onChange={(e) => setServices(e.target.checked ? [...services, s] : services.filter((x) => x !== s))} />
-              {s}
-            </label>
+        <span className="legend">{grades.length === 1 ? "Grade in fall 2027" : "Each child's grade in fall 2027"}</span>
+        <div className="grade-row">
+          {grades.map((g, i) => (
+            <Select key={i} required value={g} ariaLabel={`Child ${i + 1} grade`} placeholder={grades.length === 1 ? "Choose grade" : `Child ${i + 1}`}
+              onChange={(v) => setGrades((gs) => gs.map((x, j) => (j === i ? v : x)))}
+              options={GRADES.map((x) => ({ value: x, label: gradeLabel(x) }))} />
           ))}
         </div>
       </div>
-      <div className="field"><label htmlFor="no">Anything else we should know? (optional)</label><textarea id="no" rows={3} value={f.notes} onChange={set("notes")} /></div>
-      <p className="small muted">
-        Don&apos;t upload tax documents here. When applications open, we&apos;ll send a secure link to verify income.
-      </p>
+      <div className="row-2">
+        <div className="field">
+          <label htmlFor="hp">Help needed (optional)</label>
+          <MultiSelect id="hp" value={services} onChange={setServices} options={HELP_TYPES} />
+        </div>
+        <div className="field">
+          <label htmlFor="la">Preferred language</label>
+          <Select id="la" value={f.language} onChange={(v) => setF({ ...f, language: v })} options={opts(LANGUAGES)} />
+        </div>
+      </div>
+      {showNote ? (
+        <div className="field"><label htmlFor="no">Anything else we should know? (optional)</label><textarea id="no" rows={2} value={f.notes} onChange={set("notes")} autoFocus /></div>
+      ) : (
+        <button type="button" className="link-btn small" onClick={() => setShowNote(true)}>+ Add a note (optional)</button>
+      )}
       {err && <p className="error" role="alert">{err}</p>}
       <button className="btn" disabled={state === "busy"}>Join the 2027–28 interest list</button>
+      <p className="small muted" style={{ margin: 0 }}>Free, and no documents now. When applications open we&apos;ll send a secure link to confirm income.</p>
     </form>
   );
 }

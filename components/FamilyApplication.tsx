@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { BOROUGHS, INCOME_BANDS, SUBJECTS, isOnline, type Provider } from "@/lib/programs";
 import { Select, opts, type SelectOption } from "./Select";
+import { NYC_RULE_SHORT } from "./NycResidency";
 
 type Student = { firstName: string; grade: string; school: string; schoolType: string; subjects: string[] };
 const GRADES = ["K", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"];
@@ -78,7 +79,7 @@ export function FamilyApplication({ providers, preselected, online = false }: { 
         <div className="field"><label htmlFor="ph">Phone (optional)</label><input id="ph" value={f.phone} onChange={set("phone")} autoComplete="tel" /></div>
         <div className="field"><label htmlFor="la">Preferred language</label><input id="la" value={f.language} onChange={set("language")} /></div>
       </div>
-      <div className="field"><label htmlFor="ad">Home address</label><input id="ad" required value={f.address} onChange={set("address")} autoComplete="street-address" /></div>
+      <div className="field"><label htmlFor="ad">Home address (where your child lives)</label><input id="ad" required value={f.address} onChange={set("address")} autoComplete="street-address" /><span className="small muted">{NYC_RULE_SHORT} Where your child lives counts, not where they go to school.</span></div>
       <div className="row-2">
         <div className="field">
           <label htmlFor="bo">Borough</label>
