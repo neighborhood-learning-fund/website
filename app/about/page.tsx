@@ -7,9 +7,9 @@ export const metadata = {
 };
 
 const BOARD = [
-  { name: "Benjamin Bradlow", role: "President and founder", email: "ben@neighborhoodlearningfund.org" },
-  { name: "Jacob Federici", role: "Chair of the Board and Secretary", email: "jacob@neighborhoodlearningfund.org" },
-  { name: "Jagar Nath Bhan", role: "Treasurer", email: "jagar@neighborhoodlearningfund.org" },
+  { name: "Benjamin Bradlow", role: "Founder, President, Treasurer and Chair of the Board", email: "ben@neighborhoodlearningfund.org" },
+  { name: "Jacob Federici", role: "Secretary and Director", email: "jacob@neighborhoodlearningfund.org" },
+  { name: "Jagar Nath Bhan", role: "Director", email: "jagar@neighborhoodlearningfund.org" },
 ];
 
 export default function About() {
