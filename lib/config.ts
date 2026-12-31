@@ -30,7 +30,7 @@ export const socials: { name: string; url: string }[] = [
 export type OrgStatus = "applying" | "pending" | "approved";
 
 // SWITCH BACK: change "applying" to "pending" once the 501(c)(3) (Form 1023) and NY SGO applications are submitted.
-const BASE_STATUS: OrgStatus = "applying";
+const BASE_STATUS: OrgStatus = "pending";
 
 export function orgStatus(): OrgStatus {
   return process.env.NEXT_PUBLIC_ORG_STATUS === "approved" ? "approved" : BASE_STATUS;
